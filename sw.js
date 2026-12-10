@@ -1,10 +1,10 @@
 // Service worker for Hayyanarsum. Network first for app files so updates arrive
 // on the next launch; the cached copy is used only when the network fails.
-const VERSION = 'hayyanarsum-v68';
+const VERSION = 'hayyanarsum-v69';
 const PRECACHE = [
   './', 'index.html', 'styles.css', 'app.js', 'engine.js', 'ifc.js', 'wall-volume.js',
   'thermal.js', 'coordination.js', 'bcf.js', 'zip.js', 'dxf-import.js', 'project-brief.js',
-  'install.js', 'hayyanarsum-logo.png', 'manifest.webmanifest',
+  'viewport.js', 'install.js', 'hayyanarsum-logo.png', 'manifest.webmanifest',
   'icons/icon-192.png', 'icons/icon-512.png', 'icons/maskable-512.png', 'icons/apple-touch-icon.png',
 ];
 

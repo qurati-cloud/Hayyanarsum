@@ -7,8 +7,9 @@ import { cleanAssembly, cleanThermalAssemblies, compareAssembly, elementThermalK
   evaluateEnvelopeElement, evaluateEnvelopeOpening, cleanTransmissionScenario, evaluateTransmission, thermalKinds } from './thermal.js';
 import { slabVolumeSummary, wallVolumeSummary } from './wall-volume.js';
 import { cleanSaudiInputs, residentialRoomMetadata, residentialSpaceRules, saudiModelReview, saudiEdgeKinds, saudiNumberFields, saudiProjectReview, saudiSources, saudiTextFields } from './engine.js';
-import{normalizeNumericInput,snap,nearestCadEndpoint,cleanMeasurements,measureSegment,measurementLimit,planView,area,isLinear,wallFromCadLine,isRoomEdge,wallsFromRoomEdges,slabNetArea,slabOpeningArea,slabVolume,length,totalArea,valid,validHeight,wallFootprint,wallSpans,wallQuantities,roomProjection,groundLevel,validateLevels,elementLevel,compliance,dxf}from'./engine.js';const $=x=>document.getElementById(x),NS='http://www.w3.org/2000/svg',PX=40,C={'CAD-REF':'#47677b','A-WALL':'#0e5a40','S-COLS':'#a8792a','S-SLAB':'#91754a','E-POWR':'#d8831d','M-HVAC':'#3486a7','P-WATR':'#326ad1'};let S={schema:2,levels:[groundLevel],activeLevel:'ground',project:{},shapes:[],measurements:[],prices:{},selected:null,tool:'select'},past=[],next=[],start=null;
+import{normalizeNumericInput,snap,nearestCadEndpoint,cleanMeasurements,measureSegment,measurementLimit,planView,area,isLinear,wallFromCadLine,isRoomEdge,wallsFromRoomEdges,slabNetArea,slabOpeningArea,slabVolume,length,totalArea,valid,validHeight,wallFootprint,wallSpans,wallQuantities,roomProjection,groundLevel,validateLevels,elementLevel,compliance,dxf}from'./engine.js';import{aspectFit,zoomAt,panBy,screenToView}from'./viewport.js';const $=x=>document.getElementById(x),NS='http://www.w3.org/2000/svg',PX=40,C={'CAD-REF':'#47677b','A-WALL':'#0e5a40','S-COLS':'#a8792a','S-SLAB':'#91754a','E-POWR':'#d8831d','M-HVAC':'#3486a7','P-WATR':'#326ad1'};let S={schema:2,levels:[groundLevel],activeLevel:'ground',project:{},shapes:[],measurements:[],prices:{},selected:null,tool:'select'},past=[],next=[],start=null;
 let fitDrawing = false;
+let userView = null;
 let snapCadEndpoints = false;
 const esc=x=>String(x).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c])),el=(n,a={})=>{const e=document.createElementNS(NS,n);Object.entries(a).forEach(([k,v])=>e.setAttribute(k,v));return e},commit=()=>{past.push(JSON.stringify(S));if(past.length>60)past.shift();next=[];clearCoordination()};
 function dimension(s){const g=$('dims'),t=el('text',{x:(!isLinear(s)?s.x+s.w/2:(s.x+s.x2)/2)*PX,y:(!isLinear(s)?s.y:(s.y+s.y2)/2)*PX-8,'text-anchor':'middle',class:'dim'});t.textContent=(!isLinear(s)?s.w:length(s)).toFixed(2)+' m';g.append(t)}
@@ -62,13 +63,15 @@ function setDrawingExtent(svg, view) {
   if (grid) ['x', 'y', 'width', 'height'].forEach((key, index) => grid.setAttribute(key, view[index]));
 }
 function updateDrawingExtent() {
-  setDrawingExtent($('svg'), fitDrawing ? planView(levelShapes(), levelMeasurements(), PX) : [0, 0, 1200, 700]);
+  const box = $('svg').parentElement.getBoundingClientRect();
+  const base = userView ?? (fitDrawing ? planView(levelShapes(), levelMeasurements(), PX) : [0, 0, 1200, 700]);
+  setDrawingExtent($('svg'), aspectFit(base, box.width, box.height));
   $('fitDrawing').setAttribute('aria-pressed', String(fitDrawing));
   $('fitDrawing').classList.toggle('active', fitDrawing);
 }
-$('fitDrawing').onclick = () => { fitDrawing = !fitDrawing; updateDrawingExtent(); };
-$('svg').onpointerdown=e=>{if(S.tool==='select'){selectShape(e.target.dataset.id || null)}else{if(S.tool==='room')$('roomClear').checked=false;start=pt(e)}};$('svg').onpointermove=e=>{const p=pt(e);$('cursor').textContent=`X ${p.x.toFixed(2)} · Y ${p.y.toFixed(2)}`;if(!start)return;const q=$('preview');q.replaceChildren();q.append(['room','slab'].includes(S.tool)?el('rect',{x:Math.min(start.x,p.x)*PX,y:Math.min(start.y,p.y)*PX,width:Math.abs(p.x-start.x)*PX,height:Math.abs(p.y-start.y)*PX,fill:'#c39a4a22',stroke:'#c39a4a'}):el('line',{x1:start.x*PX,y1:start.y*PX,x2:p.x*PX,y2:p.y*PX,stroke:'#c39a4a','stroke-width':3}))};$('svg').onpointerup=e=>{if(!start)return;const a=start,p=pt(e);start=null;$('preview').replaceChildren();if(['room','slab'].includes(S.tool)&&a.x!==p.x&&a.y!==p.y)addRoom(Math.min(a.x,p.x),Math.min(a.y,p.y),Math.abs(a.x-p.x),Math.abs(a.y-p.y));else if(S.tool==='wall'&&(a.x!==p.x||a.y!==p.y)){commit();const wall={id:crypto.randomUUID(),type:'wall',levelId:S.activeLevel,name:'جدار',x:a.x,y:a.y,x2:p.x,y2:p.y,layer:$('layer').value};S.shapes.push(wall);selectShape(wall.id)}else if(S.tool==='measure') addMeasurement({ x: a.x, y: a.y, x2: p.x, y2: p.y })};
-document.onclick=e=>{const t=e.target.closest('[data-tool]');if(t){S.tool=t.dataset.tool;document.querySelectorAll('[data-tool]').forEach(x=>x.classList.toggle('active',x===t));syncRectangleEditor();$('mode').textContent='وضع '+t.textContent.trim()}const o=e.target.closest('.object');if(o){selectShape(o.dataset.id)}const v=e.target.closest('[data-view]');if(v){document.querySelectorAll('[data-view]').forEach(x=>x.classList.toggle('active',x===v));document.querySelectorAll('.view').forEach(x=>x.classList.toggle('active',x.id===v.dataset.view));if(v.dataset.view==='compliance')runChecks()}};
+$('fitDrawing').onclick = () => { fitDrawing = !fitDrawing; userView = null; updateDrawingExtent(); };
+$('svg').onpointerdown=e=>{if(S.tool==='select'){selectShape(e.target.dataset.id || null)}else{if(S.tool==='room')$('roomClear').checked=false;start=pt(e)}};$('svg').onpointermove=e=>{const p=pt(e);$('cursor').textContent=`X ${p.x.toFixed(2)} · Y ${p.y.toFixed(2)}`;if(!start)return;const q=$('preview');q.replaceChildren();q.append(['room','slab'].includes(S.tool)?el('rect',{x:Math.min(start.x,p.x)*PX,y:Math.min(start.y,p.y)*PX,width:Math.abs(p.x-start.x)*PX,height:Math.abs(p.y-start.y)*PX,fill:'#c39a4a22',stroke:'#c39a4a'}):el('line',{x1:start.x*PX,y1:start.y*PX,x2:p.x*PX,y2:p.y*PX,stroke:'#c39a4a','stroke-width':3}))};$('svg').onpointerup=e=>{if(!start)return;const a=start,p=pt(e);start=null;$('preview').replaceChildren();if(['room','slab'].includes(S.tool)&&a.x!==p.x&&a.y!==p.y)addRectangle(S.tool,Math.min(a.x,p.x),Math.min(a.y,p.y),Math.abs(a.x-p.x),Math.abs(a.y-p.y));else if(S.tool==='wall'&&(a.x!==p.x||a.y!==p.y)){commit();const wall={id:crypto.randomUUID(),type:'wall',levelId:S.activeLevel,name:'جدار',x:a.x,y:a.y,x2:p.x,y2:p.y,layer:$('layer').value};S.shapes.push(wall);selectShape(wall.id)}else if(S.tool==='measure') addMeasurement({ x: a.x, y: a.y, x2: p.x, y2: p.y })};
+document.onclick=e=>{const t=e.target.closest('[data-tool]');if(t){S.tool=t.dataset.tool;document.querySelectorAll('[data-tool]').forEach(x=>x.classList.toggle('active',x.dataset.tool===t.dataset.tool));syncRectangleEditor();$('mode').textContent='وضع '+(t.querySelector('small')?.textContent ?? t.textContent).trim()}const o=e.target.closest('.object');if(o){selectShape(o.dataset.id)}const v=e.target.closest('[data-view]');if(v){document.querySelectorAll('[data-view]').forEach(x=>x.classList.toggle('active',x===v));document.querySelectorAll('.view').forEach(x=>x.classList.toggle('active',x.id===v.dataset.view));if(v.dataset.view==='compliance')runChecks()}};
 function selectShape(id) {
   if (S.selected !== id) {
     $('cadToWallPanel').open = false;
@@ -552,7 +555,7 @@ $('importDXF').onchange = async event => {
       const additions = lines.map(line => ({ ...line, id: crypto.randomUUID(), levelId: level }));
       commit();
       S.shapes = [...S.shapes, ...additions];
-      fitDrawing = true;
+      fitDrawing = true; userView = null;
       selectShape(null);
     }
     status.textContent = (lines.length ? 'أُضيف ' + lines.length + ' خط إلى الطابق النشط. الوحدة في المصدر ' +
@@ -1670,7 +1673,7 @@ function openBriefReviewWall(plan, wall) {
     status.focus();
     return;
   }
-  fitDrawing = true;
+  fitDrawing = true; userView = null;
   document.querySelector('[data-view="workspace"]').click();
   selectDrawingShape(wall);
   $('wallEditor').focus();
@@ -2028,7 +2031,7 @@ $('insertBriefPlan').onclick = () => {
   commit();
   S.shapes.push(...shapes.map(shape => ({ ...shape, id: shape.id ?? crypto.randomUUID(), levelId: S.activeLevel })));
   clearBriefPlan();
-  fitDrawing = true;
+  fitDrawing = true; userView = null;
   selectShape(null);
   document.querySelector('[data-view="workspace"]').click();
   $('mode').textContent = occupied ? 'أُضيفت الفراغات إلى الرسم الحالي.' : 'أُضيفت حدود الأرض والفراغات القابلة للتعديل.';
@@ -2174,3 +2177,130 @@ $('toggle3d').onclick = () => {
 $('azimuth').oninput = render3d;
 loadProjectFields();
 render();
+
+
+// ---- App shell: full-screen workspace, zoom/pan, panels, welcome ----
+document.body.classList.add('app-shell');
+const canvasBox = $('svg').parentElement;
+const mobileQuery = matchMedia('(max-width: 700px)');
+const currentView = () => { const v = $('svg').viewBox.baseVal; return [v.x, v.y, v.width, v.height]; };
+function applyView(view) { userView = view; fitDrawing = false; updateDrawingExtent(); }
+function zoomCentre(factor) {
+  const [x, y, w, h] = currentView();
+  applyView(zoomAt(currentView(), factor, x + w / 2, y + h / 2));
+}
+$('zoomIn').onclick = () => zoomCentre(1.4);
+$('zoomOut').onclick = () => zoomCentre(1 / 1.4);
+$('zoomFit').onclick = () => { userView = null; fitDrawing = true; updateDrawingExtent(); };
+canvasBox.addEventListener('wheel', event => {
+  event.preventDefault();
+  const point = screenToView(currentView(), $('svg').getBoundingClientRect(), event.clientX, event.clientY);
+  const factor = Math.exp(-Math.max(-60, Math.min(60, event.deltaY)) * 0.004);
+  applyView(zoomAt(currentView(), factor, point.x, point.y));
+}, { passive: false });
+
+let panMode = false;
+let spaceHeld = false;
+const pointers = new Map();
+let gesture = null;
+$('panTool').onclick = () => {
+  panMode = !panMode;
+  $('panTool').setAttribute('aria-pressed', String(panMode));
+  $('panTool').classList.toggle('active', panMode);
+  canvasBox.classList.toggle('panning', panMode);
+};
+addEventListener('keydown', event => {
+  if (event.code === 'Space' && !event.target.closest('input,textarea,select,button,[contenteditable]')) {
+    spaceHeld = true; canvasBox.classList.add('panning'); event.preventDefault();
+  }
+});
+addEventListener('keyup', event => {
+  if (event.code === 'Space') { spaceHeld = false; canvasBox.classList.toggle('panning', panMode); }
+});
+function startGesture() {
+  const box = $('svg').getBoundingClientRect();
+  const pts = [...pointers.values()];
+  const mid = pts.length > 1 ? { x: (pts[0].x + pts[1].x) / 2, y: (pts[0].y + pts[1].y) / 2 } : pts[0];
+  const dist = pts.length > 1 ? Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y) : 0;
+  gesture = { view: currentView(), box, mid, dist, anchor: screenToView(currentView(), box, mid.x, mid.y) };
+}
+canvasBox.addEventListener('pointerdown', event => {
+  pointers.set(event.pointerId, { x: event.clientX, y: event.clientY });
+  const panning = panMode || spaceHeld || event.button === 1 || pointers.size > 1;
+  if (!panning) return;
+  event.stopPropagation(); event.preventDefault();
+  if (pointers.size > 1) $('svg').onpointercancel?.();
+  canvasBox.setPointerCapture?.(event.pointerId);
+  startGesture();
+}, true);
+canvasBox.addEventListener('pointermove', event => {
+  if (!pointers.has(event.pointerId)) return;
+  pointers.set(event.pointerId, { x: event.clientX, y: event.clientY });
+  if (!gesture) return;
+  event.stopPropagation();
+  const pts = [...pointers.values()];
+  const mid = pts.length > 1 ? { x: (pts[0].x + pts[1].x) / 2, y: (pts[0].y + pts[1].y) / 2 } : pts[0];
+  let view = gesture.view;
+  if (pts.length > 1 && gesture.dist > 0) {
+    const dist = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
+    view = zoomAt(view, dist / gesture.dist, gesture.anchor.x, gesture.anchor.y);
+  }
+  const scale = Math.min(gesture.box.width / view[2], gesture.box.height / view[3]);
+  applyView(panBy(view, -(mid.x - gesture.mid.x) / scale, -(mid.y - gesture.mid.y) / scale));
+}, true);
+const endPointer = event => {
+  pointers.delete(event.pointerId);
+  if (!gesture) return;
+  event.stopPropagation();
+  if (pointers.size) startGesture(); else gesture = null;
+};
+canvasBox.addEventListener('pointerup', endPointer, true);
+canvasBox.addEventListener('pointercancel', endPointer, true);
+new ResizeObserver(() => updateDrawingExtent()).observe(canvasBox);
+
+$('fullscreenBtn').onclick = async () => {
+  try {
+    if (document.fullscreenElement) await document.exitFullscreen();
+    else await document.documentElement.requestFullscreen();
+  } catch { $('mode').textContent = 'ملء الشاشة غير مدعوم في هذا المتصفح'; }
+};
+document.addEventListener('fullscreenchange', () => $('fullscreenBtn').classList.toggle('active', Boolean(document.fullscreenElement)));
+if (!document.documentElement.requestFullscreen) $('fullscreenBtn').hidden = true;
+
+function closePanels() { document.body.classList.remove('tools-open', 'layers-open'); }
+function togglePanel(name) {
+  if (mobileQuery.matches) {
+    const open = document.body.classList.contains(name + '-open');
+    closePanels();
+    document.body.classList.toggle(name + '-open', !open);
+  } else {
+    document.body.classList.toggle(name + '-hidden');
+  }
+  requestAnimationFrame(updateDrawingExtent);
+}
+$('toggleTools').onclick = () => togglePanel('tools');
+$('toggleLayers').onclick = () => togglePanel('layers');
+document.addEventListener('click', event => {
+  const open = event.target.closest('[data-open-panel]');
+  if (open) togglePanel(open.dataset.openPanel);
+  else if (event.target.closest('[data-close-panels]')) closePanels();
+});
+mobileQuery.addEventListener('change', closePanels);
+
+const header = document.querySelector('header');
+const setHeaderHeight = () => document.documentElement.style.setProperty('--hdr', header.offsetHeight + 'px');
+new ResizeObserver(setHeaderHeight).observe(header);
+setHeaderHeight();
+
+try {
+  if (localStorage.getItem('hayyanarsum-welcomed') !== '1' && !S.shapes.length) $('welcome').showModal?.();
+} catch { /* storage blocked */ }
+$('welcome').addEventListener('click', event => {
+  const action = event.target.closest('[data-welcome]')?.dataset.welcome;
+  if (!action) return;
+  try { localStorage.setItem('hayyanarsum-welcomed', '1'); } catch { /* storage blocked */ }
+  $('welcome').close();
+  if (action === 'brief') document.querySelector('[data-view="brief"]').click();
+});
+$('welcome').addEventListener('close', () => { try { localStorage.setItem('hayyanarsum-welcomed', '1'); } catch { /* storage blocked */ } });
+updateDrawingExtent();
