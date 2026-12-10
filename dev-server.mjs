@@ -14,9 +14,12 @@ const aiEnabled = host === '127.0.0.1' && /^[a-z0-9][a-z0-9._:/-]{0,127}$/i.test
 const assets = new Set([
   'index.html', 'app.js', 'styles.css', 'hayyanarsum-logo.png', 'engine.js', 'bcf.js', 'coordination.js',
   'dxf-import.js', 'ifc.js', 'project-brief.js', 'thermal.js', 'wall-volume.js', 'zip.js',
+  'install.js', 'sw.js', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png',
+  'icons/maskable-512.png', 'icons/apple-touch-icon.png',
 ]);
 const types = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8',
-  '.css': 'text/css; charset=utf-8', '.png': 'image/png' };
+  '.css': 'text/css; charset=utf-8', '.png': 'image/png',
+  '.webmanifest': 'application/manifest+json; charset=utf-8' };
 const root = fileURLToPath(new URL('.', import.meta.url));
 
 function json(res, status, value) {

@@ -80,3 +80,7 @@ button:disabled{opacity:.55;cursor:default}
   stroke-dasharray: 4 2;
   vector-effect: non-scaling-stroke;
 }
+.install{background:var(--g);color:#fff;border-color:var(--g);font-weight:bold;white-space:nowrap}.install:hover{background:var(--g2)}.installed{color:#1e6948;font-size:.8rem;white-space:nowrap}header .install,header .installed{margin-inline-start:auto}header .install:not([hidden])~.badge,header .installed:not([hidden])~.badge{margin-inline-start:0}
+.install-help{border:1px solid var(--gold);border-radius:16px;max-width:420px;padding:22px;color:var(--ink)}.install-help::backdrop{background:#052e2399}.install-help ol{line-height:2;padding-inline-start:20px}.install-actions{display:flex;gap:8px}.install-actions .primary{width:auto}
+footer .wamdah{color:#eed18d;text-decoration:none;white-space:nowrap}footer .wamdah:hover{text-decoration:underline}
+@media(max-width:700px){header .install{padding:8px 10px;font-size:.8rem}footer .wamdah{display:block;margin-top:8px}}
