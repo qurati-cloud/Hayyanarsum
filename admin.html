@@ -1,0 +1,65 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>لوحة إدارة هيا نرسم</title><meta name="robots" content="noindex,nofollow">
+<link rel="icon" type="image/png" href="icons/icon-192.png"><link rel="stylesheet" href="styles.css">
+<style>
+body{background:#f4f6f3}
+.admin-wrap{max-width:1250px;margin:0 auto;padding:14px}
+.admin-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.admin-head img{width:46px}.admin-head h1{font-size:1.3rem;margin:0;color:var(--g)}
+.admin-head .spacer{flex:1}
+.tabs{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:12px}
+.tabs button.active{background:var(--g);color:#fff;border-color:var(--g)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-bottom:12px}
+.kpi{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.kpi b{display:block;font-size:1.7rem;color:var(--g);font-variant-numeric:tabular-nums}
+.kpi span{color:#555;font-size:.85rem}.kpi small{display:block;color:#888;font-size:.75rem;margin-top:4px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px}
+.card h3{margin:0 0 8px;font-size:1rem;color:var(--g)}
+table{width:100%;border-collapse:collapse;font-size:.86rem}th,td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:start}
+th{color:#555;font-weight:600;background:#fafaf7}
+.bar{display:flex;align-items:center;gap:8px;font-size:.82rem;margin:3px 0}.bar i{display:block;height:10px;background:var(--gold);border-radius:4px}
+.chart{display:flex;align-items:flex-end;gap:3px;height:120px;border-bottom:1px solid var(--line);padding-top:8px}
+.chart div{flex:1;background:var(--g);border-radius:3px 3px 0 0;min-height:1px;position:relative}
+.chart div:hover::after{content:attr(title);position:absolute;bottom:100%;inset-inline-start:0;background:#000c;color:#fff;font-size:.7rem;padding:2px 5px;border-radius:4px;white-space:nowrap}
+.note{background:#fffaf0;border:1px solid var(--gold);border-radius:10px;padding:8px 12px;font-size:.82rem;margin:8px 0}
+.pill{display:inline-block;border-radius:999px;padding:1px 8px;font-size:.75rem;background:#e7f1ec;color:#1e6948}.pill.off{background:#f6e3e3;color:#a12b2b}.pill.admin{background:var(--sand);color:#7a5a12}
+.settings-form{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.settings-form label{display:grid;gap:4px}
+#login{max-width:420px;margin:60px auto}
+.row-actions button{padding:3px 8px;font-size:.78rem}
+</style></head><body>
+<div class="admin-wrap">
+  <div class="admin-head"><img src="icons/icon-192.png" alt=""><h1>لوحة إدارة هيا نرسم</h1><span class="spacer"></span><span id="who"></span><a href="/">العودة إلى التطبيق</a></div>
+  <div id="login" class="card" hidden>
+    <h3>دخول المدير</h3>
+    <p id="loginNote" class="muted">سجّل الدخول بحسابك في التطبيق. هذه اللوحة تعمل فقط لحسابات المديرين.</p>
+    <form id="loginForm" class="auth-dialog" style="border:0;padding:0;max-width:none"><label>البريد الإلكتروني<input name="email" type="email" required autocomplete="email"></label><label>كلمة المرور<input name="password" type="password" required autocomplete="current-password"></label><button class="primary" type="submit">دخول</button></form>
+    <p id="loginError" class="error"></p>
+  </div>
+  <div id="main" hidden>
+    <div class="tabs"><button data-tab="overview" class="active">نظرة عامة</button><button data-tab="users">المستخدمون</button><button data-tab="ai">ai</button><button data-tab="settings">الإعدادات والمحتوى</button><button data-tab="errors">الأخطاء</button><button data-tab="audit">سجل الإدارة</button></div>
+    <section data-panel="overview"></section>
+    <section data-panel="users" hidden>
+      <div class="card"><div class="project-toolbar"><input id="userSearch" placeholder="ابحث بالبريد أو الاسم أو المكتب" style="flex:1"><button id="userSearchBtn" type="button">بحث</button></div><div id="usersTable"></div></div>
+    </section>
+    <section data-panel="ai" hidden></section>
+    <section data-panel="settings" hidden>
+      <form id="settingsForm" class="card settings-form">
+        <label>إعلان يظهر لكل المستخدمين أعلى التطبيق (اتركه فارغاً لإخفائه)<textarea name="announcement" rows="3" maxlength="500"></textarea></label>
+        <label>تشغيل ai<select name="ai_enabled"><option value="1">مفعّل</option><option value="0">متوقف</option></select></label>
+        <label>حد ai اليومي لكل مستخدم<input name="ai_user_daily" type="number" min="0" max="1000"></label>
+        <label>حد ai اليومي لكل التطبيق (لتبقى الخدمة مجانية)<input name="ai_global_daily" type="number" min="0" max="5000"></label>
+        <label>مدة بقاء المشروع بعد تنزيله (أيام)<input name="retention_days" type="number" min="7" max="365"></label>
+        <label>أقصى عدد مشاريع لكل مستخدم<input name="max_projects" type="number" min="1" max="1000"></label>
+        <label>التسجيل<select name="signups_open"><option value="1">مفتوح</option><option value="0">مغلق</option></select></label>
+        <div><button type="submit" class="primary">حفظ الإعدادات</button><p id="settingsStatus" role="status"></p></div>
+      </form>
+      <div class="card" style="margin-top:12px"><h3>الاشتراكات والمدفوعات</h3><p class="muted">غير مفعّلة. التطبيق مجاني بالكامل حالياً، ولا يوجد ربط بأي بوابة دفع.</p></div>
+    </section>
+    <section data-panel="errors" hidden><div class="card"><div id="errorsTable"></div></div></section>
+    <section data-panel="audit" hidden><div class="card"><div id="auditTable"></div></div></section>
+  </div>
+</div>
+<script type="module" src="admin.js"></script>
+</body></html>

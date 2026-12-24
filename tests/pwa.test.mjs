@@ -28,16 +28,15 @@ test('index links the manifest, icons, install script, install button and iOS he
   assert.match(html, /id="installBtn"[^>]*hidden/);
 });
 
-test('every precached file exists and is staged for deployment with the custom domain', () => {
+test('every precached file exists, is published by the Worker, and the custom domain is set', () => {
   const list = [...read('sw.js').match(/const PRECACHE = \[([\s\S]*?)\];/)[1].matchAll(/'([^']+)'/g)].map(m => m[1]);
-  const workflow = read('.github/workflows/pages.yml');
+  const ignored = read('.assetsignore').split('\n').map(l => l.trim()).filter(Boolean);
   for (const file of list.filter(f => f !== './')) {
     assert.ok(existsSync(new URL('../' + file, import.meta.url)), file);
-    const staged = file.startsWith('icons/') ? workflow.includes('cp -r icons dist/') : workflow.includes(' ' + file);
-    assert.ok(staged, 'not deployed: ' + file);
+    assert.ok(!ignored.some(rule => file === rule || file.startsWith(rule + '/')), 'excluded from assets: ' + file);
   }
-  assert.ok(workflow.includes(' CNAME '));
-  assert.equal(read('CNAME').trim(), 'narsum.wamdah.ca');
+  for (const secret of ['src', 'tests', 'schema.sql', 'wrangler.toml']) assert.ok(ignored.includes(secret), 'server file published: ' + secret);
+  assert.match(read('wrangler.toml'), /pattern = "narsum\.wamdah\.ca", custom_domain = true/);
 });
 
 test('platform detection covers phones, desktops and iPadOS reporting as Mac', () => {

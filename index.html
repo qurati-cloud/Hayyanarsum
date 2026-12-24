@@ -1,7 +1,22 @@
-<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#073b2c"><title>هيا نرسم | Hayyanarsum</title><link rel="manifest" href="manifest.webmanifest"><link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="هيا نرسم"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="description" content="هيا نرسم: مساحة عمل هندسية سعودية للرسم بالأبعاد الحقيقية والكميات والتحقق من الاشتراطات."><link rel="stylesheet" href="styles.css"><script type="module" src="install.js"></script></head><body>
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#073b2c"><title>هيا نرسم | Hayyanarsum</title><link rel="manifest" href="manifest.webmanifest"><link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="هيا نرسم"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="description" content="هيا نرسم: مساحة عمل هندسية سعودية للرسم بالأبعاد الحقيقية والكميات والتحقق من الاشتراطات."><link rel="stylesheet" href="styles.css"><script>addEventListener("beforeinstallprompt",function(e){e.preventDefault();window.__installPrompt=e})</script><script type="module" src="install.js"></script><script type="module" src="account.js"></script></head><body>
 <header><a class="brand" href="#" aria-label="هيا نرسم | Hayyanarsum">
   <img src="hayyanarsum-logo.png" width="360" height="360" alt="هيا نرسم · هندسة تبدأ بفكرة">
-</a><nav><button data-view="workspace" class="active">مساحة العمل</button><button data-view="compliance">التحقق السعودي</button><button data-view="project">المشروع</button><button data-view="brief">صمّم من وصفك</button></nav><button id="installBtn" class="install" type="button" hidden>⬇ تثبيت هيا نرسم</button><span id="installState" class="installed" hidden></span><span class="badge">النسخة السعودية</span></header><dialog id="iosInstall" class="install-help" aria-labelledby="iosInstallTitle"><h2 id="iosInstallTitle">تثبيت هيا نرسم على iPhone وiPad</h2><ol><li>افتح هذه الصفحة في Safari.</li><li>اضغط زر المشاركة <b>⬆︎</b> أسفل الشاشة أو أعلاها.</li><li>اختر <b>«إضافة إلى الشاشة الرئيسية»</b> ثم <b>«إضافة»</b>.</li></ol><p>بعدها يفتح هيا نرسم من أيقونته كتطبيق مستقل.</p><div class="install-actions"><button type="button" data-close class="primary">فهمت</button><button type="button" data-dismiss>لا تظهر مرة أخرى</button></div></dialog><dialog id="welcome" class="welcome" aria-labelledby="welcomeTitle"><img src="icons/icon-192.png" width="96" height="96" alt=""><h2 id="welcomeTitle">أهلاً بك في هيا نرسم</h2><p class="lead">هندسة تبدأ بفكرة.</p><ul><li><b>ارسم بالأبعاد الحقيقية</b> جدراناً ومساحات وبلاطات وطوابق.</li><li><b>صمّم من وصفك</b>: اكتب ما تريد ويقترح لك توزيع الفراغات.</li><li><b>افحص الاشتراطات</b> الموثقة وصدّر DXF وIFC.</li></ul><div class="welcome-actions"><button type="button" class="primary" data-welcome="draw">ابدأ الرسم</button><button type="button" data-welcome="brief">صمّم من وصفك</button></div></dialog>
+</a><nav><button data-view="workspace" class="active">مساحة العمل</button><button data-view="compliance">التحقق السعودي</button><button data-view="project">المشروع</button><button data-view="brief">صمّم من وصفك</button><button data-view="projects">مشاريعي</button></nav><button id="accountBtn" class="account" type="button">دخول</button><button id="installBtn" class="install" type="button" hidden>⬇ تثبيت هيا نرسم</button><span id="installState" class="installed" hidden></span><span class="badge">النسخة السعودية</span></header><div id="announcement" class="announcement" role="status" hidden></div><dialog id="iosInstall" class="install-help" aria-labelledby="iosInstallTitle"><h2 id="iosInstallTitle">تثبيت هيا نرسم على iPhone وiPad</h2><ol><li>افتح هذه الصفحة في Safari.</li><li>اضغط زر المشاركة <b>⬆︎</b> أسفل الشاشة أو أعلاها.</li><li>اختر <b>«إضافة إلى الشاشة الرئيسية»</b> ثم <b>«إضافة»</b>.</li></ol><p>بعدها يفتح هيا نرسم من أيقونته كتطبيق مستقل.</p><div class="install-actions"><button type="button" data-close class="primary">فهمت</button><button type="button" data-dismiss>لا تظهر مرة أخرى</button></div></dialog><dialog id="authDialog" class="auth-dialog" aria-labelledby="authTitle">
+  <button type="button" id="authClose" class="dialog-close" aria-label="إغلاق">✕</button>
+  <h2 id="authTitle">حسابك في هيا نرسم</h2>
+  <div class="auth-tabs"><button type="button" data-auth-tab="login">دخول</button><button type="button" data-auth-tab="signup">حساب جديد</button><button type="button" data-auth-tab="recover">نسيت كلمة المرور</button></div>
+  <form data-auth-form="login"><label>البريد الإلكتروني<input name="email" type="email" autocomplete="email" required></label><label>كلمة المرور<input name="password" type="password" autocomplete="current-password" required></label><button type="submit" class="primary">دخول</button></form>
+  <form data-auth-form="signup" hidden><label>الاسم<input name="name" maxlength="80" autocomplete="name"></label><label>البريد الإلكتروني<input name="email" type="email" autocomplete="email" required></label><label>كلمة المرور (8 أحرف على الأقل)<input name="password" type="password" autocomplete="new-password" minlength="8" required></label><label>التخصص<select name="profession"><option value="">اختر</option><option>معماري</option><option>مدني</option><option>إنشائي</option><option>كهربائي</option><option>ميكانيكي</option><option>مساحة</option><option>طالب هندسة</option><option>مقاول</option><option>مالك مشروع</option><option>أخرى</option></select></label><label>المدينة<input name="city" maxlength="60"></label><p class="muted">بإنشاء الحساب توافق على <a href="/privacy.html" target="_blank">سياسة الخصوصية</a> و<a href="/terms.html" target="_blank">شروط الاستخدام</a>.</p><button type="submit" class="primary">إنشاء الحساب</button></form>
+  <form data-auth-form="recover" hidden><p class="muted">استخدم رمز الاستعادة الذي ظهر لك عند إنشاء الحساب.</p><label>البريد الإلكتروني<input name="email" type="email" required></label><label>رمز الاستعادة<input name="recovery" required placeholder="XXXX-XXXX-XXXX-XXXX" dir="ltr"></label><label>كلمة مرور جديدة<input name="password" type="password" minlength="8" autocomplete="new-password" required></label><button type="submit" class="primary">تعيين كلمة المرور</button></form>
+  <p id="authError" class="error" role="alert"></p>
+</dialog>
+<dialog id="recoveryDialog" class="auth-dialog" aria-labelledby="recoveryTitle">
+  <h2 id="recoveryTitle">احفظ رمز الاستعادة</h2>
+  <p>إذا نسيت كلمة المرور، تحتاج هذا الرمز لتعيين كلمة جديدة. لن يظهر مرة أخرى، فاحفظه في مكان آمن.</p>
+  <p class="recovery-code" id="recoveryCode" dir="ltr"></p>
+  <div class="welcome-actions"><button type="button" id="recoveryCopy">نسخ الرمز</button><button type="button" id="recoveryDone" class="primary">حفظته</button></div>
+</dialog>
+<dialog id="welcome" class="welcome" aria-labelledby="welcomeTitle"><img src="icons/icon-192.png" width="96" height="96" alt=""><h2 id="welcomeTitle">أهلاً بك في هيا نرسم</h2><p class="lead">هندسة تبدأ بفكرة.</p><ul><li><b>ارسم بالأبعاد الحقيقية</b> جدراناً ومساحات وبلاطات وطوابق.</li><li><b>صمّم من وصفك</b>: اكتب ما تريد ويقترح لك توزيع الفراغات.</li><li><b>افحص الاشتراطات</b> الموثقة وصدّر DXF وIFC.</li></ul><div class="welcome-actions"><button type="button" class="primary" data-welcome="draw">ابدأ الرسم</button><button type="button" data-welcome="brief">صمّم من وصفك</button></div></dialog>
 <main><section class="hero"><div><em>مساحة عمل هندسية موحّدة</em><h1>هندسة تبدأ بفكرة.</h1><p>ارسم بالأبعاد الحقيقية، احسب الكميات، وافحص القواعد الموثّقة دون ادعاء اعتماد غير متحقق.</p></div><div class="stats"><b id="count">0<small>عنصر</small></b><b id="area">0<small>م²</small></b><b id="checks">0<small>تحقق</small></b></div></section>
 <section id="workspace" class="view active">
 <div class="work">
@@ -48,7 +63,7 @@
   </div>
   <p id="wallStatus" role="status"></p>
 </section></aside>
-<article class="drawing"><div class="bar"><span class="viewtools"><button type="button" id="toggleTools" title="لوحة الأدوات" aria-label="إظهار أو إخفاء لوحة الأدوات">◧</button><button type="button" id="zoomOut" title="تصغير" aria-label="تصغير">−</button><button type="button" id="zoomIn" title="تكبير" aria-label="تكبير">+</button><button type="button" id="zoomFit" title="عرض الرسم كاملاً" aria-label="عرض الرسم كاملاً">⤢</button><button type="button" id="panTool" title="تحريك مساحة العمل" aria-pressed="false" aria-label="تحريك مساحة العمل">✋</button><button type="button" id="fullscreenBtn" title="ملء الشاشة" aria-label="ملء الشاشة">⛶</button><button type="button" id="toggleLayers" title="الطوابق والطبقات" aria-label="إظهار أو إخفاء الطوابق والطبقات">◨</button></span><span><button id="undo">↶</button><button id="redo">↷</button><button id="gridBtn" class="active">شبكة</button><button id="snapCadEndpoints" type="button" aria-pressed="false">التقاط أطراف DXF</button><button id="fitDrawing" type="button" aria-pressed="false">ملاءمة الرسم</button></span><button id="toggle3d" aria-expanded="false" aria-controls="preview3d">معاينة 3D</button><span id="cursor">X 0.00 · Y 0.00</span></div><div class="canvas"><svg id="svg" viewBox="0 0 1200 700"><defs><pattern id="minor" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20"/></pattern><pattern id="grid" width="100" height="100" patternUnits="userSpaceOnUse"><rect width="100" height="100" fill="url(#minor)"/><path d="M100 0H0V100"/></pattern></defs><rect id="gridRect" width="1200" height="700" fill="url(#grid)"/><g id="shapes"></g><g id="roomEdgePreview" aria-hidden="true" pointer-events="none"></g><g id="dims"></g><g id="measurementMarks" aria-hidden="true"></g><g id="preview"></g></svg><i>الشبكة الصغيرة = 0.5 م</i></div><div class="status"><span id="mode">وضع التحديد</span><span id="drawingSnapStatus">التقاط الشبكة · ٠٫٥ م</span><span id="selected">لا يوجد تحديد</span></div><section id="preview3d" class="preview3d" hidden><label>زاوية العرض <input id="azimuth" type="range" min="0" max="359" value="35" dir="ltr"></label><svg id="model3d" viewBox="0 0 720 380" role="img" aria-label="مجسّمات المساحات حسب الأبعاد المدخلة"></svg><p id="modelNote" aria-live="polite"></p></section></article>
+<article class="drawing"><div class="bar"><span class="viewtools"><button type="button" id="toggleTools" title="لوحة الأدوات" aria-label="إظهار أو إخفاء لوحة الأدوات">◧</button><button type="button" id="zoomOut" title="تصغير" aria-label="تصغير">−</button><button type="button" id="zoomIn" title="تكبير" aria-label="تكبير">+</button><button type="button" id="zoomFit" title="عرض الرسم كاملاً" aria-label="عرض الرسم كاملاً">⤢</button><button type="button" id="panTool" title="تحريك مساحة العمل" aria-pressed="false" aria-label="تحريك مساحة العمل">✋</button><button type="button" id="fullscreenBtn" title="ملء الشاشة" aria-label="ملء الشاشة">⛶</button><button type="button" id="toggleLayers" title="الطوابق والطبقات" aria-label="إظهار أو إخفاء الطوابق والطبقات">◨</button></span><span><button id="undo">↶</button><button id="redo">↷</button><button id="gridBtn" class="active">شبكة</button><button id="snapCadEndpoints" type="button" aria-pressed="false">التقاط أطراف DXF</button><button id="fitDrawing" type="button" aria-pressed="false">ملاءمة الرسم</button></span><button id="toggle3d" aria-expanded="false" aria-controls="preview3d">معاينة 3D</button><span id="cursor">X 0.00 · Y 0.00</span></div><div class="canvas"><svg id="svg" viewBox="0 0 1200 700"><defs><pattern id="minor" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20"/></pattern><pattern id="grid" width="100" height="100" patternUnits="userSpaceOnUse"><rect width="100" height="100" fill="url(#minor)"/><path d="M100 0H0V100"/></pattern></defs><rect id="gridRect" width="1200" height="700" fill="url(#grid)"/><g id="shapes"></g><g id="roomEdgePreview" aria-hidden="true" pointer-events="none"></g><g id="dims"></g><g id="measurementMarks" aria-hidden="true"></g><g id="preview"></g></svg><i>الشبكة الصغيرة = 0.5 م</i></div><div class="status"><span id="cloudState"></span><span id="mode">وضع التحديد</span><span id="drawingSnapStatus">التقاط الشبكة · ٠٫٥ م</span><span id="selected">لا يوجد تحديد</span></div><section id="preview3d" class="preview3d" hidden><label>زاوية العرض <input id="azimuth" type="range" min="0" max="359" value="35" dir="ltr"></label><svg id="model3d" viewBox="0 0 720 380" role="img" aria-label="مجسّمات المساحات حسب الأبعاد المدخلة"></svg><p id="modelNote" aria-live="polite"></p></section></article>
 <aside id="layersPanel"><button type="button" class="drawer-close" data-close-panels aria-label="إغلاق">✕</button><h2>الطوابق</h2><div class="level-switch panel"><label>طابق الرسم<select id="activeLevel"></select></label><label>نقل العنصر المحدد<select id="moveLevel" disabled></select></label></div>
 <details class="storeys panel">
   <summary>إدارة الطوابق والمناسيب</summary>
@@ -111,6 +126,34 @@
     <table><thead><tr><th scope="col">الجدار</th><th scope="col">البلاطة</th><th scope="col">الحجم المشترك (م³)</th></tr></thead><tbody id="coordinationRows"></tbody></table>
   </div>
 </section></section>
+<section id="projects" class="view">
+  <div class="panel projects-panel">
+    <h2>مشاريعي</h2>
+    <p id="retentionNote" class="muted"></p>
+    <div id="guestPanel"><p>سجّل الدخول لحفظ مشاريعك في السحابة وفتحها من الهاتف أو الحاسوب. الحساب مجاني.</p><button type="button" id="guestSignup" class="primary">إنشاء حساب مجاني</button> <button type="button" id="guestLogin">لدي حساب</button></div>
+    <div id="accountPanel" hidden>
+      <div class="project-toolbar"><button type="button" id="cloudSave" class="primary">حفظ المشروع الحالي في السحابة</button><button type="button" id="cloudNew">مشروع جديد</button><a id="adminLink" href="/admin" hidden>لوحة الإدارة</a></div>
+      <div id="projectList" class="project-list"></div>
+    </div>
+  </div>
+  <div id="accountSettings" class="panel">
+    <h2>حسابي</h2>
+    <p>البريد: <b id="accountEmail"></b></p>
+    <form id="profileForm" class="grid2">
+      <label>الاسم<input name="name" maxlength="80"></label>
+      <label>التخصص<select name="profession"><option value="">اختر</option><option>معماري</option><option>مدني</option><option>إنشائي</option><option>كهربائي</option><option>ميكانيكي</option><option>مساحة</option><option>طالب هندسة</option><option>مقاول</option><option>مالك مشروع</option><option>أخرى</option></select></label>
+      <label>المدينة<input name="city" maxlength="60"></label>
+      <label>اسم المكتب (اختياري)<input name="office" maxlength="100"></label>
+      <button type="submit">حفظ البيانات</button><p id="profileStatus" role="status"></p>
+    </form>
+    <form id="passwordForm" class="grid2">
+      <label>كلمة المرور الحالية<input name="old" type="password" autocomplete="current-password" required></label>
+      <label>كلمة المرور الجديدة<input name="password" type="password" autocomplete="new-password" minlength="8" required></label>
+      <button type="submit">تغيير كلمة المرور</button><p id="passwordStatus" role="status"></p>
+    </form>
+    <div class="project-toolbar"><button type="button" id="exportMyData">تنزيل كل بياناتي</button><button type="button" id="logoutBtn">تسجيل الخروج</button><button type="button" id="deleteAccount" class="danger-text">حذف حسابي</button></div>
+  </div>
+</section>
 <section id="compliance" class="view"><div class="pagehead"><div><em>قواعد قابلة للتتبع</em><h1>التحقق السعودي</h1><p>مقارنة أولية بنسب البناء المنشورة. يلزم تأكيد انطباق الاشتراطات المحلية وتاريخ النفاذ.</p></div><span class="verified">مسودة استرشادية</span></div><div class="compliance">
 <form id="checkForm" class="panel">
   <h2>بيانات الموقع والمشروع</h2>
@@ -180,6 +223,20 @@
     <p>ابدأ بوصف المبنى السكني بالعربية أو الإنجليزية أو الفرنسية. تملأ هذه الأداة الحقول التي تتعرّف عليها بقواعد محلية، ثم تسألك عن الناقص.</p>
   </div></div>
   <div class="projectgrid">
+    <div id="aiPanel" class="panel ai-panel" hidden>
+      <h2>صمّم بالـ ai <small>مجاني</small></h2>
+      <p class="muted">صف المشروع بلغتك، وسيجهّز ai برنامج الفراغات وأبعادها، ثم تراجعه وتضيفه إلى الرسم. لا يخترع ai اشتراطات نظامية؛ الارتدادات تؤخذ فقط مما تكتبه.</p>
+      <label for="aiDescription">ما الذي تريد تصميمه؟</label>
+      <textarea id="aiDescription" rows="5" placeholder="مثال: فيلا سكنية في الرياض على أرض 20 × 30 م، طابقان، مجلس رجال بمدخل مستقل، صالة عائلية، مطبخ، 4 غرف نوم، غرفة خادمة، والارتداد الأمامي 3 م."></textarea>
+      <button type="button" id="aiRun" class="primary">صمّم بالـ ai</button>
+      <p id="aiStatus" role="status"></p>
+      <div id="aiFloors" class="ai-floors" hidden></div>
+      <div id="aiQuestionsBox" hidden><b>معلومات ناقصة:</b><ul id="aiQuestions"></ul></div>
+      <div id="aiEditBox" hidden>
+        <label for="aiInstruction">عدّل بالمحادثة</label>
+        <div class="ai-edit"><input id="aiInstruction" placeholder="مثال: كبّر المجلس إلى 5 × 7 م وأضف دورة مياه للضيوف"><button type="button" id="aiEdit" disabled>تعديل</button></div>
+      </div>
+    </div>
     <form id="briefExtractForm" class="panel">
       <h2>وصف المشروع</h2>
       <label>ما الذي تريد بناءه؟<textarea id="briefDescription" maxlength="4000" rows="6" required placeholder="فيلا في الرياض من طابقين و٤ غرف نوم. عرض الأرض ٢٠ متر، وعمق الأرض ٣٠ متر."></textarea></label>
@@ -194,7 +251,7 @@
       <button type="submit" class="primary">استخراج البيانات المذكورة</button>
       <p class="muted">استخراج البيانات والأبعاد يعمل بقواعد محلية. يمكنك معاينة توزيع هندسي أولي من المدخلات أدناه.</p>
       <div id="briefAiControls" hidden>
-        <button type="button" id="briefAiCity">اقترح المدينة باستخدام AI المحلي</button>
+        <button type="button" id="briefAiCity">اقترح المدينة باستخدام ai المحلي</button>
         <p id="briefAiStatus" role="status"></p>
         <button type="button" id="briefAiApply" hidden>استخدم المدينة المقترحة</button>
       </div>
@@ -299,4 +356,4 @@
     </details>
   </section>
 </section></main>
-<section id="printSheet"></section><footer><b>هيا نرسم · هندسة تبدأ بفكرة.</b><span>Hayyanarsum · Engineering begins with an idea.</span><a class="wamdah" href="https://wamdah.ca" target="_blank" rel="noopener">ومضة · Developed by wamdah.ca</a></footer><script type="module" src="app.js"></script></body></html>
+<section id="printSheet"></section><footer><b>هيا نرسم · هندسة تبدأ بفكرة.</b><span>Hayyanarsum · Engineering begins with an idea.</span><a href="/privacy.html">الخصوصية</a> · <a href="/terms.html">الشروط</a> <a class="wamdah" href="https://wamdah.ca" target="_blank" rel="noopener">ومضة · Developed by wamdah.ca</a></footer><script type="module" src="app.js"></script></body></html>

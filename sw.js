@@ -1,10 +1,10 @@
 // Service worker for Hayyanarsum. Network first for app files so updates arrive
 // on the next launch; the cached copy is used only when the network fails.
-const VERSION = 'hayyanarsum-v69';
+const VERSION = 'hayyanarsum-v70';
 const PRECACHE = [
   './', 'index.html', 'styles.css', 'app.js', 'engine.js', 'ifc.js', 'wall-volume.js',
   'thermal.js', 'coordination.js', 'bcf.js', 'zip.js', 'dxf-import.js', 'project-brief.js',
-  'viewport.js', 'install.js', 'hayyanarsum-logo.png', 'manifest.webmanifest',
+  'viewport.js', 'install.js', 'account.js', 'arabic.js', 'hayyanarsum-logo.png', 'manifest.webmanifest',
   'icons/icon-192.png', 'icons/icon-512.png', 'icons/maskable-512.png', 'icons/apple-touch-icon.png',
 ];
 
@@ -23,7 +23,8 @@ if (typeof self !== 'undefined' && 'clients' in self) {
 
   self.addEventListener('fetch', event => {
     const { request } = event;
-    if (request.method !== 'GET' || new URL(request.url).origin !== self.location.origin) return;
+    const url = new URL(request.url);
+    if (request.method !== 'GET' || url.origin !== self.location.origin || url.pathname.startsWith('/api/') || url.pathname.startsWith('/admin')) return;
     event.respondWith((async () => {
       const cache = await caches.open(VERSION);
       try {

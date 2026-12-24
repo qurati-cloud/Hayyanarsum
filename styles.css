@@ -151,3 +151,38 @@ body.tools-hidden #toggleTools,body.layers-hidden #toggleLayers{background:var(-
 @media(min-width:701px) and (max-width:1050px){
   body.app-shell .work>aside,body.app-shell #layersPanel{width:210px}
 }
+
+/* ---- Accounts, projects, ai ---- */
+.account{border:1px solid var(--gold);background:#fff;color:var(--g);border-radius:999px;padding:7px 14px;font-weight:bold;white-space:nowrap;max-width:160px;overflow:hidden;text-overflow:ellipsis}
+.announcement{background:var(--sand);border-bottom:1px solid var(--gold);color:var(--ink);text-align:center;padding:8px 14px;font-size:.9rem}
+.auth-dialog{border:1px solid var(--gold);border-radius:18px;max-width:430px;width:calc(100% - 24px);padding:22px;color:var(--ink)}
+.auth-dialog::backdrop{background:#052e23b3}
+.auth-dialog form{display:grid;gap:10px}
+.auth-dialog label{display:grid;gap:4px}
+.dialog-close{float:inline-end;border:0;background:none;font-size:1.1rem;padding:4px 8px}
+.auth-tabs{display:flex;gap:4px;margin:6px 0 14px;border-bottom:1px solid var(--line)}
+.auth-tabs button{border:0;background:none;padding:8px 10px;border-bottom:3px solid transparent;border-radius:0}
+.auth-tabs button.active{border-bottom-color:var(--gold);color:var(--g);font-weight:bold}
+.error{color:#a12b2b;min-height:1.2em}
+.recovery-code{font:bold 1.35rem/1.6 ui-monospace,Consolas,monospace;letter-spacing:.06em;text-align:center;background:var(--sand);border:1px dashed var(--gold);border-radius:12px;padding:12px;user-select:all}
+#projects.view.active{display:grid;gap:14px;grid-template-columns:minmax(0,2fr) minmax(0,1fr);align-items:start}
+.project-toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}
+.project-list{display:grid;gap:8px}
+.project-row{display:flex;justify-content:space-between;gap:10px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:#fff}
+.project-row.open{border-color:var(--gold);background:#fffaf0}
+.project-row small{display:block;color:#667;font-size:.78rem}
+.project-row small.keep{color:#1e6948}
+.project-actions{display:flex;flex-wrap:wrap;gap:4px;justify-content:flex-end}
+.project-actions button{padding:5px 9px;font-size:.82rem}
+.danger-text{color:#a12b2b}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0;align-items:end}
+.grid2 label{display:grid;gap:4px}
+.ai-panel{border-color:var(--gold);background:linear-gradient(180deg,#fffaf0,#fff)}
+.ai-panel h2 small{font-size:.7rem;background:var(--g);color:#fff;border-radius:999px;padding:2px 8px;vertical-align:middle}
+.ai-panel textarea{width:100%}
+.ai-floors{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.ai-floors button.active{background:var(--sand);border-color:var(--gold)}
+.ai-edit{display:flex;gap:6px}.ai-edit input{flex:1}
+#cloudState{color:#1e6948}
+@media(max-width:900px){#projects.view.active{grid-template-columns:1fr}.grid2{grid-template-columns:1fr}.project-row{flex-direction:column;align-items:stretch}.project-actions{justify-content:flex-start}}
+@media(max-width:700px){.account{padding:6px 10px;font-size:.8rem;max-width:110px}}

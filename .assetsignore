@@ -1,0 +1,17 @@
+.git
+.github
+.gitignore
+.assetsignore
+node_modules
+src
+tests
+schema.sql
+wrangler.toml
+package.json
+package-lock.json
+dev-server.mjs
+brief-ai.mjs
+README.md
+CNAME
+*.py
+.wrangler

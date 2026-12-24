@@ -38,13 +38,18 @@ export function setupInstall(win = window) {
 
   if (isStandalone(win)) { showInstalled(); return; }
 
-  win.addEventListener('beforeinstallprompt', event => {
+  const emit = type => doc.dispatchEvent(new CustomEvent('hayyanarsum:install', { detail: type }));
+  const capture = event => {
     event.preventDefault();
+    if (deferred === event) return;
     deferred = event;
+    emit('install_prompt');
     if (safeGet(DISMISS_KEY) !== '1') button.hidden = false;
-  });
+  };
+  if (win.__installPrompt) capture(win.__installPrompt);
+  win.addEventListener('beforeinstallprompt', capture);
 
-  win.addEventListener('appinstalled', () => { deferred = null; showInstalled(); });
+  win.addEventListener('appinstalled', () => { deferred = null; emit('installed'); showInstalled(); });
 
   if (platform === 'ios' && help && safeGet(DISMISS_KEY) !== '1') button.hidden = false;
 
@@ -52,6 +57,7 @@ export function setupInstall(win = window) {
     if (deferred) {
       deferred.prompt();
       const { outcome } = await deferred.userChoice;
+      emit(outcome === 'accepted' ? 'install_accepted' : 'install_dismissed');
       deferred = null;
       if (outcome !== 'accepted') button.hidden = true;
       return;

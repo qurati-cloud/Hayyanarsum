@@ -1,0 +1,25 @@
+name = "hayyanarsum"
+main = "src/worker.js"
+compatibility_date = "2026-01-01"
+workers_dev = true
+routes = [{ pattern = "narsum.wamdah.ca", custom_domain = true }]
+
+[assets]
+directory = "."
+binding = "ASSETS"
+html_handling = "none"
+run_worker_first = ["/", "/api/*", "/admin", "/admin/"]
+
+[[d1_databases]]
+binding = "DB"
+database_name = "hayyanarsum"
+database_id = "010b2d35-6935-4c5f-b3d6-478e8b928176"
+
+[ai]
+binding = "AI"
+
+[triggers]
+crons = ["23 1 * * *"]
+
+[observability]
+enabled = true
