@@ -1,3 +1,4 @@
+import { validCad, cadDxf } from './cad.js';
 export function normalizeNumericInput(value) {
   return value.trim()
     .replace(/[٠-٩۰-۹]/gu, digit => String('٠١٢٣٤٥٦٧٨٩۰۱۲۳۴۵۶۷۸۹'.indexOf(digit) % 10))
@@ -244,6 +245,7 @@ export function roomProjection(shapes, degrees, levels = [groundLevel]) {
 }
 
 export function valid(shape) {
+  if (shape?.type === 'cad') return validCad(shape);
   if (!shape || !['room', 'wall', 'slab', 'cadLine'].includes(shape.type)) return false;
   const values = !isLinear(shape)
     ? [shape.x, shape.y, shape.w, shape.h, shape.x + shape.w, shape.y + shape.h, shape.w * shape.h]
@@ -559,6 +561,7 @@ export function dxf(shapes) {
     if (!valid(shape)) throw new TypeError('Invalid geometry');
     const layer = /^[A-Z0-9_-]{1,40}$/.test(shape.layer) ? shape.layer : '0';
     const { x, y, w, h } = shape;
+    if (shape.type === 'cad') { records.push(...cadDxf(shape, layer)); continue; }
     if (shape.type === 'cadLine') {
       const sourceLayer = /^[A-Za-z0-9_.-]{1,160}$/.test(shape.cadLayer) ? shape.cadLayer : layer;
       line(x, y, shape.x2, shape.y2, sourceLayer);

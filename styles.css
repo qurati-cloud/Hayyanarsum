@@ -186,3 +186,11 @@ body.tools-hidden #toggleTools,body.layers-hidden #toggleLayers{background:var(-
 #cloudState{color:#1e6948}
 @media(max-width:900px){#projects.view.active{grid-template-columns:1fr}.grid2{grid-template-columns:1fr}.project-row{flex-direction:column;align-items:stretch}.project-actions{justify-content:flex-start}}
 @media(max-width:700px){.account{padding:6px 10px;font-size:.8rem;max-width:110px}}
+.edit-tools{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin-top:8px}
+.edit-tools button{font-size:1rem;padding:5px 2px}.edit-tools small{display:block;font-size:.62rem}
+.inline-field{display:flex;align-items:center;gap:6px;font-size:.78rem;margin-top:6px}.inline-field input{width:70px}
+.shortcuts{font-size:.72rem;color:#556;margin-top:6px}.shortcuts p{margin:4px 0;line-height:1.7}
+.snap-mark{fill:none;stroke:#e0491a;stroke-width:2;vector-effect:non-scaling-stroke;pointer-events:none}
+.cad-text{font-family:inherit;cursor:pointer}.cad-text.selected{fill:#c39a4a}
+#shapes .hit{pointer-events:stroke}
+#objectSnapBtn.active,#orthoBtn.active{background:var(--sand);border-color:var(--gold)}

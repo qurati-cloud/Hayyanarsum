@@ -7,17 +7,17 @@ import { cleanAssembly, cleanThermalAssemblies, compareAssembly, elementThermalK
   evaluateEnvelopeElement, evaluateEnvelopeOpening, cleanTransmissionScenario, evaluateTransmission, thermalKinds } from './thermal.js';
 import { slabVolumeSummary, wallVolumeSummary } from './wall-volume.js';
 import { cleanSaudiInputs, residentialRoomMetadata, residentialSpaceRules, saudiModelReview, saudiEdgeKinds, saudiNumberFields, saudiProjectReview, saudiSources, saudiTextFields } from './engine.js';
-import{normalizeNumericInput,snap,nearestCadEndpoint,cleanMeasurements,measureSegment,measurementLimit,planView,area,isLinear,wallFromCadLine,isRoomEdge,wallsFromRoomEdges,slabNetArea,slabOpeningArea,slabVolume,length,totalArea,valid,validHeight,wallFootprint,wallSpans,wallQuantities,roomProjection,groundLevel,validateLevels,elementLevel,compliance,dxf}from'./engine.js';import{aspectFit,zoomAt,panBy,screenToView}from'./viewport.js';const $=x=>document.getElementById(x),NS='http://www.w3.org/2000/svg',PX=40,C={'CAD-REF':'#47677b','A-WALL':'#0e5a40','S-COLS':'#a8792a','S-SLAB':'#91754a','E-POWR':'#d8831d','M-HVAC':'#3486a7','P-WATR':'#326ad1'};let S={schema:2,levels:[groundLevel],activeLevel:'ground',project:{},shapes:[],measurements:[],prices:{},selected:null,tool:'select'},past=[],next=[],start=null;
+import{normalizeNumericInput,snap,nearestCadEndpoint,cleanMeasurements,measureSegment,measurementLimit,planView,area,isLinear,wallFromCadLine,isRoomEdge,wallsFromRoomEdges,slabNetArea,slabOpeningArea,slabVolume,length,totalArea,valid,validHeight,wallFootprint,wallSpans,wallQuantities,roomProjection,groundLevel,validateLevels,elementLevel,compliance,dxf}from'./engine.js';import{makeCad,cleanCad,cadLength,arcPath,arcFrom3,nearestSnap,orthogonal,atDistance,moveShape,rotateShape,mirrorShape,offsetShape,shapeCenter,wallHit}from'./cad.js';import{aspectFit,zoomAt,panBy,screenToView}from'./viewport.js';const $=x=>document.getElementById(x),NS='http://www.w3.org/2000/svg',PX=40,C={'CAD-REF':'#47677b','A-WALL':'#0e5a40','S-COLS':'#a8792a','S-SLAB':'#91754a','E-POWR':'#d8831d','M-HVAC':'#3486a7','P-WATR':'#326ad1'};let S={schema:2,levels:[groundLevel],activeLevel:'ground',project:{},shapes:[],measurements:[],prices:{},selected:null,tool:'select'},past=[],next=[],start=null;
 let fitDrawing = false;
 let userView = null;
 let snapCadEndpoints = false;
 const esc=x=>String(x).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c])),el=(n,a={})=>{const e=document.createElementNS(NS,n);Object.entries(a).forEach(([k,v])=>e.setAttribute(k,v));return e},commit=()=>{past.push(JSON.stringify(S));if(past.length>60)past.shift();next=[];clearCoordination()};
 function dimension(s){const g=$('dims'),t=el('text',{x:(!isLinear(s)?s.x+s.w/2:(s.x+s.x2)/2)*PX,y:(!isLinear(s)?s.y:(s.y+s.y2)/2)*PX-8,'text-anchor':'middle',class:'dim'});t.textContent=(!isLinear(s)?s.w:length(s)).toFixed(2)+' m';g.append(t)}
-function render(){const visibleShapes = S.shapes.filter(shape => elementLevel(shape, S.levels)?.id === S.activeLevel);const g=$('shapes');g.replaceChildren();$('dims').replaceChildren();for(const s of visibleShapes){if(s.type==='slab'){drawSlab(g,s);dimension(s);continue}if(s.type==='wall'&&s.thickness!=null){drawWall(g,s);dimension(s);continue}const e=!isLinear(s)?el('rect',{x:s.x*PX,y:s.y*PX,width:s.w*PX,height:s.h*PX,fill:C[s.layer]+'18',stroke:C[s.layer],'stroke-width':2,class:'shape'+(s.id===S.selected?' selected':'')}):el('line',{x1:s.x*PX,y1:s.y*PX,x2:s.x2*PX,y2:s.y2*PX,stroke:C[s.layer],'stroke-width':s.type==='cadLine'?2:6,'vector-effect':s.type==='cadLine'?'non-scaling-stroke':'none',class:'shape'+(s.id===S.selected?' selected':'')});e.dataset.id=s.id;g.append(e);dimension(s)}$('count').childNodes[0].nodeValue=S.shapes.length;$('area').childNodes[0].nodeValue=totalArea(S.shapes).toFixed(2);$('selected').textContent=S.selected?'عنصر محدد':'لا يوجد تحديد';$('objects').innerHTML=visibleShapes.map(s=>`<div class="object ${s.id===S.selected?'active':''}" data-id="${s.id}"><b>${esc(s.name)}</b><br>${quantityFor(s).toFixed(2)+' '+(isLinear(s)?'م':'م²')}</div>`).join('')||'<p>لا توجد عناصر.</p>';$('layers').innerHTML=Object.keys(C).map(l=>`<div class="layer"><i style="background:${C[l]}"></i>${l} · ${visibleShapes.filter(s=>s.layer===l).length}</div>`).join('');$('editRoom').disabled = !S.shapes.some(shape => shape.id === S.selected && !isLinear(shape)); syncRectangleEditor(); boq(); render3d(); renderWallEditor(); renderRoomEdgeConverter(visibleShapes); updateIfcExport();renderLevels(); renderSlabEditor();renderThermalAssignment(); renderEnvelope(); updateDrawingExtent(); renderMeasurements(); document.dispatchEvent(new Event('hayyanarsum:render'))}
+function render(){const visibleShapes = S.shapes.filter(shape => elementLevel(shape, S.levels)?.id === S.activeLevel);const g=$('shapes');g.replaceChildren();$('dims').replaceChildren();for(const s of visibleShapes){if(s.type==='cad'){drawCad(g,s);continue}if(s.type==='slab'){drawSlab(g,s);dimension(s);continue}if(s.type==='wall'&&s.thickness!=null){drawWall(g,s);dimension(s);continue}const e=!isLinear(s)?el('rect',{x:s.x*PX,y:s.y*PX,width:s.w*PX,height:s.h*PX,fill:C[s.layer]+'18',stroke:C[s.layer],'stroke-width':2,class:'shape'+(s.id===S.selected?' selected':'')}):el('line',{x1:s.x*PX,y1:s.y*PX,x2:s.x2*PX,y2:s.y2*PX,stroke:C[s.layer],'stroke-width':s.type==='cadLine'?2:6,'vector-effect':s.type==='cadLine'?'non-scaling-stroke':'none',class:'shape'+(s.id===S.selected?' selected':'')});e.dataset.id=s.id;g.append(e);dimension(s)}$('count').childNodes[0].nodeValue=S.shapes.length;$('area').childNodes[0].nodeValue=totalArea(S.shapes).toFixed(2);$('selected').textContent=S.selected?'عنصر محدد':'لا يوجد تحديد';$('objects').innerHTML=visibleShapes.map(s=>`<div class="object ${s.id===S.selected?'active':''}" data-id="${s.id}"><b>${esc(s.name)}</b><br>${s.type==='cad'&&s.kind==='text'?'نص':quantityFor(s).toFixed(2)+' '+(isLinear(s)||s.type==='cad'?'م':'م²')}</div>`).join('')||'<p>لا توجد عناصر.</p>';$('layers').innerHTML=Object.keys(C).map(l=>`<div class="layer"><i style="background:${C[l]}"></i>${l} · ${visibleShapes.filter(s=>s.layer===l).length}</div>`).join('');$('editRoom').disabled = !S.shapes.some(shape => shape.id === S.selected && !isLinear(shape) && shape.type !== 'cad'); syncRectangleEditor(); boq(); render3d(); renderWallEditor(); renderRoomEdgeConverter(visibleShapes); updateIfcExport();renderLevels(); renderSlabEditor();renderThermalAssignment(); renderEnvelope(); updateDrawingExtent(); renderMeasurements(); document.dispatchEvent(new Event('hayyanarsum:render'))}
 const levelShapes = () => S.shapes.filter(shape => elementLevel(shape, S.levels)?.id === S.activeLevel);
 const itemLabel = shape => S.levels.length === 1 ? shape.name : shape.name + ' · ' + elementLevel(shape, S.levels)?.name;
-const quantityFor = shape => isLinear(shape) ? length(shape) : shape.type === 'slab' ? slabNetArea(shape) : area(shape);
-function boq(){const items=S.shapes.filter(shape=>shape.type!=='cadLine');$('boq').innerHTML=items.map(s=>{const q=quantityFor(s),r=Number(S.prices[s.id]||0);return`<tr><td>${esc(itemLabel(s))}</td><td>${s.layer}</td><td>${q.toFixed(2)}</td><td>${s.type==='wall'?'م ط':(s.type==='slab'?'م² · '+slabVolume(s).toFixed(3)+' م³':'م²')}</td><td><input class="rate" data-id="${s.id}" type="text" data-number inputmode="decimal" data-min="0" data-max="1000000000000" data-step="any" value="${r}"></td><td>${(q*r).toLocaleString('ar-SA')}</td></tr>`}).join('')||'<tr><td colspan="6">أضف عناصر ليظهر الحصر.</td></tr>';$('total').textContent=items.reduce((n,s)=>n+quantityFor(s)*Number(S.prices[s.id]||0),0).toLocaleString('ar-SA')+' ر.س'}
+const quantityFor = shape => shape.type === 'cad' ? cadLength(shape) : isLinear(shape) ? length(shape) : shape.type === 'slab' ? slabNetArea(shape) : area(shape);
+function boq(){const items=S.shapes.filter(shape=>shape.type!=='cadLine'&&shape.type!=='cad');$('boq').innerHTML=items.map(s=>{const q=quantityFor(s),r=Number(S.prices[s.id]||0);return`<tr><td>${esc(itemLabel(s))}</td><td>${s.layer}</td><td>${q.toFixed(2)}</td><td>${s.type==='wall'?'م ط':(s.type==='slab'?'م² · '+slabVolume(s).toFixed(3)+' م³':'م²')}</td><td><input class="rate" data-id="${s.id}" type="text" data-number inputmode="decimal" data-min="0" data-max="1000000000000" data-step="any" value="${r}"></td><td>${(q*r).toLocaleString('ar-SA')}</td></tr>`}).join('')||'<tr><td colspan="6">أضف عناصر ليظهر الحصر.</td></tr>';$('total').textContent=items.reduce((n,s)=>n+quantityFor(s)*Number(S.prices[s.id]||0),0).toLocaleString('ar-SA')+' ر.س'}
 function addRectangle(type, x, y, w = numberField('shapeW'), h = numberField('shapeH'), name = $('shapeName').value, manual = true) {
   const heightInput = $(type === 'slab' ? 'slabThickness' : 'roomZ').value;
   const z = heightInput === '' ? null : numberField(type === 'slab' ? 'slabThickness' : 'roomZ');
@@ -102,7 +102,7 @@ function selectShape(id) {
 function syncRectangleEditor() {
   const selected = S.shapes.find(shape => shape.id === S.selected);
   $('slabFields').hidden = S.tool !== 'slab' && selected?.type !== 'slab';
-  const reference = selected?.type === 'cadLine';
+  const reference = selected?.type === 'cadLine' || selected?.type === 'cad';
   $('shapeSize').hidden = reference;
   $('roomHeightGroup').hidden = reference;
   $('shapeLayerGroup').hidden = reference;
@@ -322,7 +322,28 @@ function drawWall(group, wall) {
       polygon.append(title);
     }
     group.append(polygon);
+    if (opening) group.append(openingSymbol(wall, start, end, opening));
   }
+}
+// Plan symbols: a door leaf with its swing arc; a window as two glazing lines.
+function openingSymbol(wall, start, end, opening) {
+  const len = Math.hypot(wall.x2 - wall.x, wall.y2 - wall.y);
+  const ux = (wall.x2 - wall.x) / len, uy = (wall.y2 - wall.y) / len, nx = -uy, ny = ux;
+  const P = (along, side = 0) => [(wall.x + ux * along + nx * side) * PX, (wall.y + uy * along + ny * side) * PX];
+  const g = el('g', { class: 'opening-symbol', stroke: C[wall.layer], fill: 'none', 'vector-effect': 'non-scaling-stroke', 'pointer-events': 'none' });
+  const half = wall.thickness / 2;
+  if (opening.kind === 'door') {
+    const w = end - start;
+    const [hx, hy] = P(start, half), [lx, ly] = P(start, half + w), [ex, ey] = P(end, half);
+    g.append(el('line', { x1: hx, y1: hy, x2: lx, y2: ly, 'stroke-width': 2, 'vector-effect': 'non-scaling-stroke' }));
+    g.append(el('path', { d: `M ${lx} ${ly} A ${w * PX} ${w * PX} 0 0 0 ${ex} ${ey}`, 'stroke-width': 1, 'stroke-dasharray': '4 3', 'vector-effect': 'non-scaling-stroke' }));
+  } else {
+    for (const side of [-half / 3, half / 3]) {
+      const [x1, y1] = P(start, side), [x2, y2] = P(end, side);
+      g.append(el('line', { x1, y1, x2, y2, 'stroke-width': 1, 'vector-effect': 'non-scaling-stroke' }));
+    }
+  }
+  return g;
 }
 
 function loadOpeningFields() {
@@ -2052,6 +2073,7 @@ function readProject(data) {
     const levelId = level.id;
     const thermalId = typeof shape.thermalId === 'string' ? shape.thermalId.slice(0, 80) : '';
     const { id, type, name, layer, x, y, w, h, z, x2, y2, thickness, openings, cutouts } = shape;
+    if (type === 'cad') return cleanCad({ ...shape, levelId });
     if (type === 'cadLine') {
       const cadLayer = typeof shape.cadLayer === 'string' ? shape.cadLayer.slice(0, 160) : '0';
       return { id, type, name: name.slice(0, 160), layer: 'CAD-REF', cadLayer, levelId, x, y, x2, y2 };
@@ -2315,3 +2337,221 @@ window.hayyanarsum = {
   },
 };
 document.dispatchEvent(new Event('hayyanarsum:ready'));
+
+
+// ---- Professional drawing tools: polyline/line, circle, arc, text, door/window, edit commands, object snap ----
+const CAD_NAMES = { polyline: 'خط متعدد', line: 'خط', circle: 'دائرة', arc: 'قوس', text: 'نص' };
+let objectSnap = true;
+let ortho = false;
+let shiftHeld = false;
+let draft = null; // { tool, points: [] } for multi-click tools
+let typed = '';
+let lastPointer = null;
+function drawCad(g, s) {
+  const stroke = C[s.layer] || '#333';
+  const common = { stroke, fill: 'none', 'stroke-width': 2, 'vector-effect': 'non-scaling-stroke', class: 'shape' + (s.id === S.selected ? ' selected' : '') };
+  let node;
+  if (s.kind === 'polyline') node = el(s.closed ? 'polygon' : 'polyline', { ...common, points: s.points.map(([x, y]) => x * PX + ',' + y * PX).join(' ') });
+  else if (s.kind === 'circle') node = el('circle', { ...common, cx: s.cx * PX, cy: s.cy * PX, r: s.r * PX });
+  else if (s.kind === 'arc') node = el('path', { ...common, d: arcPath(s, PX) });
+  else { node = el('text', { x: s.cx * PX, y: s.cy * PX, 'font-size': s.size * PX, fill: stroke, class: 'cad-text' + (s.id === S.selected ? ' selected' : '') }); node.textContent = s.text; }
+  node.dataset.id = s.id;
+  g.append(node);
+  // wide invisible hit area so thin lines are easy to pick
+  if (s.kind !== 'text') { const hit = node.cloneNode(); hit.setAttribute('stroke', 'transparent'); hit.setAttribute('stroke-width', 12); hit.classList.add('hit'); hit.dataset.id = s.id; g.append(hit); }
+}
+function addCad(kind, fields) {
+  const shape = makeCad(kind === 'line' ? 'polyline' : kind, fields, { id: crypto.randomUUID(), name: CAD_NAMES[kind], layer: $('layer').value, levelId: S.activeLevel });
+  if (!valid(shape)) { $('mode').textContent = 'الشكل غير صالح، أعد الرسم.'; return null; }
+  commit(); S.shapes.push(shape); selectShape(shape.id); render(); return shape;
+}
+function snapMark(p) {
+  const old = $('svg').querySelector('#snapMark'); if (old) old.remove();
+  if (!p?.kind) return;
+  const size = 6 / Math.hypot($('svg').getScreenCTM().a, $('svg').getScreenCTM().b);
+  const m = p.kind === 'mid' ? el('path', { d: `M ${p.x * PX - size} ${p.y * PX + size} L ${p.x * PX} ${p.y * PX - size} L ${p.x * PX + size} ${p.y * PX + size} Z` })
+    : p.kind === 'center' ? el('circle', { cx: p.x * PX, cy: p.y * PX, r: size })
+      : el('rect', { x: p.x * PX - size, y: p.y * PX - size, width: 2 * size, height: 2 * size });
+  m.id = 'snapMark'; m.setAttribute('class', 'snap-mark');
+  $('svg').append(m);
+}
+const SNAP_LABEL = { end: 'التقاط نقطة طرفية', mid: 'التقاط منتصف', center: 'التقاط مركز', quadrant: 'التقاط ربع دائرة' };
+// Wraps the grid snapping in pt(): object snap first, then ortho relative to the current start point.
+const gridPt = pt;
+pt = function snappedPoint(event) {
+  const matrix = $('svg').getScreenCTM();
+  const local = new DOMPoint(event.clientX, event.clientY).matrixTransform(matrix.inverse());
+  const raw = { x: local.x / PX, y: local.y / PX };
+  const pixelsPerMetre = Math.hypot(matrix.a, matrix.b) * PX;
+  let p = null;
+  if (objectSnap && S.tool !== 'select' && pixelsPerMetre > 0) {
+    p = nearestSnap(raw, levelShapes(), (event.pointerType === 'touch' ? 20 : 12) / pixelsPerMetre);
+    if (p) $('drawingSnapStatus').textContent = SNAP_LABEL[p.kind];
+  }
+  if (!p) p = gridPt(event);
+  const from = draft?.points.at(-1) ? { x: draft.points.at(-1)[0], y: draft.points.at(-1)[1] } : start;
+  if ((ortho || shiftHeld) && from && ['wall', 'line', 'polyline', 'measure'].includes(S.tool) && !p.kind) p = orthogonal(from, p);
+  snapMark(S.tool !== 'select' ? p : null);
+  lastPointer = p;
+  return p;
+};
+function previewDraft(p) {
+  const q = $('preview'); q.replaceChildren();
+  if (!draft) return;
+  const pts = [...draft.points, [p.x, p.y]];
+  const attrs = { stroke: '#c39a4a', fill: 'none', 'stroke-width': 2, 'vector-effect': 'non-scaling-stroke' };
+  if (draft.tool === 'circle' && pts.length >= 2) q.append(el('circle', { ...attrs, cx: pts[0][0] * PX, cy: pts[0][1] * PX, r: Math.hypot(pts[1][0] - pts[0][0], pts[1][1] - pts[0][1]) * PX }));
+  else if (draft.tool === 'arc' && pts.length === 3) { const a = arcFrom3(...pts); if (a) q.append(el('path', { ...attrs, d: arcPath(a, PX) })); }
+  else q.append(el('polyline', { ...attrs, points: pts.map(([x, y]) => x * PX + ',' + y * PX).join(' ') }));
+  if (typed) $('mode').textContent = 'الطول: ' + typed + ' م · Enter للتأكيد';
+}
+function finishDraft(close = false) {
+  if (!draft) return;
+  const { tool, points } = draft;
+  draft = null; typed = ''; $('preview').replaceChildren();
+  if (tool === 'polyline' && points.length >= 2) addCad('polyline', { points, closed: close && points.length >= 3 });
+}
+function placeOpening(kind, p) {
+  const walls = levelShapes().filter(s => s.type === 'wall' && s.thickness != null);
+  let best = null;
+  for (const w of walls) { const hit = wallHit(w, p); if (hit && hit.distance <= Math.max(w.thickness, 0.3) && (!best || hit.distance < best.hit.distance)) best = { w, hit }; }
+  if (!best) { $('mode').textContent = 'اضغط على جدار له سماكة لإضافة ' + (kind === 'door' ? 'باب' : 'نافذة') + '. حدّد سماكة الجدار من خصائصه أولاً.'; return; }
+  const { w, hit } = best;
+  const width = kind === 'door' ? 0.9 : 1.2;
+  const len = Math.hypot(w.x2 - w.x, w.y2 - w.y);
+  const offset = Math.round(Math.max(0, Math.min(len - width, hit.along - width / 2)) * 100) / 100;
+  if (len < width) { $('mode').textContent = 'الجدار أقصر من عرض الفتحة.'; return; }
+  const height = kind === 'door' ? Math.min(2.1, w.z ?? 2.1) : Math.min(1.2, (w.z ?? 3) - 0.9);
+  const opening = kind === 'door' ? { kind, offset, width, sill: 0, height } : { kind, offset, width, sill: 0.9, height };
+  const updated = { ...w, openings: [...(w.openings ?? []), opening] };
+  if (!valid(updated)) { $('mode').textContent = 'لا مكان للفتحة هنا: تتداخل مع فتحة أخرى أو تتجاوز ارتفاع الجدار.'; return; }
+  commit(); Object.assign(w, updated); selectShape(w.id); render();
+  $('mode').textContent = (kind === 'door' ? 'أُضيف باب' : 'أُضيفت نافذة') + ' بعرض ' + width + ' م. عدّل المقاسات من خصائص الجدار.';
+}
+const multiClick = ['polyline', 'arc', 'circle', 'line'];
+const singleClick = ['text', 'door', 'window'];
+$('svg').addEventListener('pointerdown', event => {
+  if (![...multiClick, ...singleClick].includes(S.tool) || event.button > 0) return;
+  event.stopImmediatePropagation();
+  const p = pt(event);
+  if (S.tool === 'text') {
+    const text = prompt('اكتب النص:');
+    if (text?.trim()) addCad('text', { cx: p.x, cy: p.y, text: text.trim(), size: Number($('textSize').value) || 0.3 });
+    return;
+  }
+  if (S.tool === 'door' || S.tool === 'window') { placeOpening(S.tool, p); return; }
+  if (!draft) { draft = { tool: S.tool, points: [[p.x, p.y]] }; return; }
+  draft.points.push([p.x, p.y]);
+  if (S.tool === 'line' && draft.points.length === 2) { const pts = draft.points; draft = null; addCad('line', { points: pts }); $('preview').replaceChildren(); }
+  else if (S.tool === 'circle' && draft.points.length === 2) { const [[cx, cy], [x, y]] = draft.points; draft = null; addCad('circle', { cx, cy, r: Math.hypot(x - cx, y - cy) }); $('preview').replaceChildren(); }
+  else if (S.tool === 'arc' && draft.points.length === 3) {
+    const a = arcFrom3(...draft.points); draft = null; $('preview').replaceChildren();
+    if (a) addCad('arc', a); else $('mode').textContent = 'النقاط الثلاث على خط واحد، لا يمكن رسم قوس.';
+  }
+}, true);
+$('svg').addEventListener('pointermove', event => { if (draft) previewDraft(pt(event)); }, true);
+$('svg').addEventListener('dblclick', () => { if (draft?.tool === 'polyline') { draft.points.pop(); finishDraft(false); } });
+
+// select tool: drag to move the selected element
+let dragMove = null;
+$('svg').addEventListener('pointerdown', event => {
+  if (S.tool !== 'select' || event.button > 0) return;
+  const id = event.target.dataset?.id;
+  const shape = id && S.shapes.find(s => s.id === id);
+  if (!shape) return;
+  dragMove = { id, origin: gridPt(event), before: JSON.stringify(S), moved: false };
+});
+$('svg').addEventListener('pointermove', event => {
+  if (!dragMove) return;
+  const p = gridPt(event);
+  const dx = p.x - dragMove.origin.x, dy = p.y - dragMove.origin.y;
+  if (!dx && !dy && !dragMove.moved) return;
+  const i = S.shapes.findIndex(s => s.id === dragMove.id);
+  if (!dragMove.moved) { past.push(dragMove.before); next = []; dragMove.moved = true; dragMove.base = S.shapes[i]; }
+  S.shapes[i] = moveShape(dragMove.base, dx, dy);
+  render();
+});
+addEventListener('pointerup', () => { if (dragMove?.moved) $('mode').textContent = 'نُقل العنصر.'; dragMove = null; });
+
+function selected() { return S.shapes.find(s => s.id === S.selected); }
+function editSelected(make, done) {
+  const s = selected();
+  if (!s) { $('mode').textContent = 'حدّد عنصراً أولاً.'; return; }
+  const result = make(s);
+  if (!result) { $('mode').textContent = 'لا يمكن تطبيق هذا الأمر على العنصر المحدد.'; return; }
+  if (!valid(result)) { $('mode').textContent = 'النتيجة غير صالحة.'; return; }
+  commit();
+  if (result.id === s.id) S.shapes[S.shapes.indexOf(s)] = result;
+  else S.shapes.push(result);
+  selectShape(result.id); render(); $('mode').textContent = done;
+}
+const copyOf = s => ({ ...JSON.parse(JSON.stringify(s)), id: crypto.randomUUID(), name: s.name });
+const editCommands = {
+  duplicate: () => editSelected(s => moveShape(copyOf(s), 1, 1), 'نُسخ العنصر وأُزيح 1 م.'),
+  rotate: () => editSelected(s => { const c = shapeCenter(s); return rotateShape(s, c.x, c.y, 90); }, 'دُوّر العنصر 90°.'),
+  mirrorX: () => editSelected(s => mirrorShape(s, 'x', shapeCenter(s).x), 'عُكس العنصر أفقياً.'),
+  mirrorY: () => editSelected(s => mirrorShape(s, 'y', shapeCenter(s).y), 'عُكس العنصر عمودياً.'),
+  offset: () => {
+    const s = selected();
+    if (!s || !(s.type === 'wall' || s.type === 'cadLine')) { $('mode').textContent = 'الإزاحة المتوازية للجدران والخطوط المستقيمة.'; return; }
+    const d = Number(String(prompt('مسافة الإزاحة بالمتر (سالبة للجهة الأخرى):', '3') ?? '').replace(',', '.'));
+    if (!Number.isFinite(d) || d === 0) return;
+    editSelected(x => { const o = offsetShape(copyOf(x), d); return o && { ...o, openings: [] }; }, 'أُنشئت نسخة موازية على بعد ' + d + ' م.');
+  },
+  remove: () => { if (!selected()) return; commit(); S.shapes = S.shapes.filter(s => s.id !== S.selected); delete S.prices[S.selected]; selectShape(null); render(); $('mode').textContent = 'حُذف العنصر.'; },
+  nudge: (dx, dy) => editSelected(s => moveShape(s, dx, dy), 'نُقل العنصر.'),
+};
+document.addEventListener('click', event => {
+  const b = event.target.closest('[data-edit]');
+  if (b) editCommands[b.dataset.edit]?.();
+});
+$('objectSnapBtn').onclick = () => { objectSnap = !objectSnap; $('objectSnapBtn').classList.toggle('active', objectSnap); $('objectSnapBtn').setAttribute('aria-pressed', String(objectSnap)); };
+$('orthoBtn').onclick = () => { ortho = !ortho; $('orthoBtn').classList.toggle('active', ortho); $('orthoBtn').setAttribute('aria-pressed', String(ortho)); };
+
+const KEY_TOOLS = { v: 'select', l: 'line', p: 'polyline', c: 'circle', a: 'arc', t: 'text', w: 'wall', r: 'room', s: 'slab', d: 'door', n: 'window', m: 'measure' };
+addEventListener('keydown', event => {
+  if (event.target.closest('input,textarea,select,[contenteditable]') || !$('workspace').classList.contains('active')) return;
+  shiftHeld = event.shiftKey;
+  const k = event.key.toLowerCase();
+  const ctrl = event.ctrlKey || event.metaKey;
+  if (ctrl && k === 'z') { event.preventDefault(); $('undo').click(); return; }
+  if (ctrl && (k === 'y' || (event.shiftKey && k === 'z'))) { event.preventDefault(); $('redo').click(); return; }
+  if (ctrl && k === 'd') { event.preventDefault(); editCommands.duplicate(); return; }
+  if (ctrl) return;
+  if ((draft || start) && /^[0-9.,]$/.test(event.key)) { typed += event.key === ',' ? '.' : event.key; $('mode').textContent = 'الطول: ' + typed + ' م · Enter للتأكيد'; event.preventDefault(); return; }
+  if ((draft || start) && event.key === 'Backspace' && typed) { typed = typed.slice(0, -1); event.preventDefault(); return; }
+  if (event.key === 'Enter') {
+    const from = draft?.points.at(-1) ? { x: draft.points.at(-1)[0], y: draft.points.at(-1)[1] } : start;
+    if (typed && from && lastPointer) {
+      const target = atDistance(from, lastPointer, Number(typed)); typed = '';
+      if (!target) return;
+      if (draft) { draft.points.push([target.x, target.y]); if (draft.tool === 'line') { const pts = draft.points; draft = null; addCad('line', { points: pts }); } else previewDraft(target); }
+      else if (start && S.tool === 'wall') { const a = start; start = null; $('preview').replaceChildren(); commit(); const wall = { id: crypto.randomUUID(), type: 'wall', levelId: S.activeLevel, name: 'جدار', x: a.x, y: a.y, x2: target.x, y2: target.y, layer: $('layer').value }; S.shapes.push(wall); selectShape(wall.id); render(); }
+      return;
+    }
+    if (draft?.tool === 'polyline') finishDraft(false);
+    return;
+  }
+  if (event.key === 'Escape') { if (draft?.tool === 'polyline' && draft.points.length >= 2) finishDraft(false); draft = null; typed = ''; start = null; $('preview').replaceChildren(); snapMark(null); return; }
+  if (event.key === 'Delete' || (event.key === 'Backspace' && S.selected)) { event.preventDefault(); editCommands.remove(); return; }
+  if (S.selected && event.key.startsWith('Arrow')) {
+    event.preventDefault();
+    const step = event.shiftKey ? 0.1 : 0.5;
+    editCommands.nudge(event.key === 'ArrowLeft' ? -step : event.key === 'ArrowRight' ? step : 0, event.key === 'ArrowUp' ? -step : event.key === 'ArrowDown' ? step : 0);
+    return;
+  }
+  if (k === 'r' && event.shiftKey && S.selected) { editCommands.rotate(); return; }
+  if (k === 'o' && S.selected) { editCommands.offset(); return; }
+  if (event.key === 'F8') { $('orthoBtn').click(); event.preventDefault(); return; }
+  if (event.key === 'F3') { $('objectSnapBtn').click(); event.preventDefault(); return; }
+  if (KEY_TOOLS[k] && !event.altKey) { document.querySelector(`#toolsPanel [data-tool="${KEY_TOOLS[k]}"]`)?.click(); }
+});
+addEventListener('keyup', event => { shiftHeld = event.shiftKey; });
+document.addEventListener('click', event => {
+  const t = event.target.closest('[data-tool]');
+  if (!t) return;
+  if (draft?.tool === 'polyline' && draft.points.length >= 2) finishDraft(false); else draft = null;
+  typed = ''; $('preview').replaceChildren(); snapMark(null);
+  const hints = { line: 'خط: اضغط نقطة البداية ثم النهاية، أو اكتب الطول ثم Enter.', polyline: 'متعدد الخطوط: اضغط النقاط، ونقرتين أو Enter للإنهاء.', circle: 'دائرة: اضغط المركز ثم نقطة على المحيط.', arc: 'قوس: اضغط البداية ثم نقطة على القوس ثم النهاية.', text: 'نص: اضغط مكان النص.', door: 'باب: اضغط على جدار له سماكة.', window: 'نافذة: اضغط على جدار له سماكة.' };
+  if (hints[t.dataset.tool]) $('mode').textContent = hints[t.dataset.tool];
+});
