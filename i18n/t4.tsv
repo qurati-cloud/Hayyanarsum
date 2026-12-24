@@ -1,0 +1,230 @@
+مقاومة السطح الداخلي (م²·K/W	Internal surface resistance (m²·K/W	Résistance superficielle intérieure (m²·K/W
+هيا نرسم · هندسة تبدأ بفكرة.	Hayyanarsum · Engineering begins with an idea.	Hayyanarsum · L'ingénierie commence par une idée.
+إزاحة أول فراغ من اليسار X (م	First space offset from the left X (m	Décalage du premier espace depuis la gauche X (m
+اضغط على جدار له سماكة لإضافة	Click a wall that has a thickness to add a	Cliquez sur un mur ayant une épaisseur pour ajouter une
+الأبواب والنوافذ ذات البيانات	Doors and windows with data	Portes et fenêtres renseignées
+تحويل حدود الفراغات إلى جدران	Convert space boundaries to walls	Convertir les limites d'espaces en murs
+تقرير تداخل الجدران والبلاطات	Wall and slab clash report	Rapport de conflits murs et dalles
+تنزيل قياسات جميع الطوابق CSV	Download measurements of all floors CSV	Télécharger les mesures de tous les niveaux CSV
+جُهّز ملف IFC# لعناصر المبنى.	IFC# file ready for the building elements.	Fichier IFC# prêt pour les éléments du bâtiment.
+حفظ المشروع الحالي في السحابة	Save current project to the cloud	Enregistrer le projet actuel dans le cloud
+سجّل الدخول بحسابك في التطبيق	Sign in with your app account	Connectez-vous avec votre compte de l'application
+فراغات · مجموع مساحة الفراغات	spaces · total area of spaces	espaces · surface totale des espaces
+كلمة المرور (# أحرف على الأقل	Password (at least # characters	Mot de passe (au moins # caractères
+لا توجد خطوط مدعومة في الملف.	No supported lines in the file.	Aucune ligne prise en charge dans le fichier.
+معامل U للمنتج كاملًا (W/m²·K	Whole-product U-value (W/m²·K	Coefficient U du produit complet (W/m²·K
+مقارنة استرشادية بالحد المدخل	Indicative comparison with the entered limit	Comparaison indicative avec la limite saisie
+مواقف الشقق داخل حدود الملكية	Apartment parking within the plot	Stationnement des appartements sur la parcelle
+موجهات تصميمية مرتبطة بالموقع	Site-related design guidelines	Directives de conception liées au site
+نظام تطبيق كود البناء السعودي	Saudi Building Code enforcement regulation	Réglementation d'application du Code saoudien du bâtiment
+وسيصبح حسابك مديراً تلقائياً.	and your account will become an admin automatically.	et votre compte deviendra admin automatiquement.
+ومضة · Developed by wamdah.ca	Wamdah · Developed by wamdah.ca	Wamdah · Developed by wamdah.ca
+يتجاوز الفراغ حدود الارتدادات	The space goes beyond the setback lines	L'espace dépasse les limites de recul
+أُضيف الطابق وأصبح طابق الرسم.	Floor added and set as the drawing floor.	Niveau ajouté et défini comme niveau de dessin.
+اشتراطات إنشاء المباني السكنية	Residential building requirements	Exigences de construction résidentielle
+المدخلات تبلغ الحدود المرجعية.	The inputs meet the reference limits.	Les données atteignent les limites de référence.
+راجع الارتفاع المذكور في الوصف	Check the height stated in the description	Vérifiez la hauteur indiquée dans la description
+مرجع القطعة أو التقرير المساحي	Plot reference or survey report	Référence de la parcelle ou rapport de géomètre
+معاينة الفراغات ثلاثية الأبعاد	3D spaces preview	Aperçu 3D des espaces
+نافذة: اضغط على جدار له سماكة.	Window: click a wall that has a thickness.	Fenêtre : cliquez sur un mur ayant une épaisseur.
+وسماكة وموصلية موجبة لكل طبقة.	and a positive thickness and conductivity for each layer.	et une épaisseur et une conductivité positives pour chaque couche.
+وكل مشاريعه نهائياً، اكتب: حذف	and all their projects permanently, type: حذف	et tous ses projets définitivement, tapez : حذف
+ومقياس الطباعة يتبع حجم الورق.	and the print scale follows the paper size.	et l'échelle d'impression suit le format du papier.
+ويبقى الاستخراج المحلي متاحاً.	and local extraction stays available.	et l'extraction locale reste disponible.
+يبلغ العدد المرجعي أو يتجاوزه.	meets or exceeds the reference count.	atteint ou dépasse le nombre de référence.
+يحدد الفحص نطاق مسار المراجعة.	The check sets the scope of the review path.	Le contrôle définit le périmètre du parcours de vérification.
+أسماء الفراغات المرقمة وأبعادها	Numbered space names and dimensions	Noms et dimensions des espaces numérotés
+أعد الحساب لحفظ القيم المعدّلة.	Recalculate to save the edited values.	Recalculez pour enregistrer les valeurs modifiées.
+أو أنشئ حساباً من التطبيق أولاً	or create an account in the app first	ou créez d'abord un compte dans l'application
+إظهار أو إخفاء الطوابق والطبقات	Show or hide floors and layers	Afficher ou masquer niveaux et calques
+ابحث بالبريد أو الاسم أو المكتب	Search by email, name or office	Rechercher par e-mail, nom ou cabinet
+اضغط المركز ثم نقطة على المحيط.	Click the centre then a point on the circumference.	Cliquez sur le centre puis un point de la circonférence.
+العدد يبلغ هذا الحد أو يتجاوزه.	The count meets or exceeds this limit.	Le nombre atteint ou dépasse cette limite.
+انتقال الحرارة للعناصر المرتبطة	Heat transfer of linked elements	Transfert thermique des éléments liés
+تثبيت هيا نرسم على iPhone وiPad	Install Hayyanarsum on iPhone and iPad	Installer Hayyanarsum sur iPhone et iPad
+تحديد نطاق مراجعة الوصول الشامل	Define the universal access review scope	Définir le périmètre d'accessibilité universelle
+جدراناً ومساحات وبلاطات وطوابق.	walls, areas, slabs and floors.	murs, espaces, dalles et niveaux.
+حفظ مسودة الوصف والتوزيع محليًا	Save description and layout draft locally	Enregistrer le brouillon en local
+ضوابط البلدية والعمارة السعودية	Municipal rules and Saudi architecture	Règles municipales et architecture saoudienne
+عرض ثلاثي الأبعاد تفاعلي للمبنى	Interactive 3D view of the building	Vue 3D interactive du bâtiment
+لا توجد قياسات في الطابق النشط.	No measurements on the active floor.	Aucune mesure au niveau actif.
+s.users.total, 'إجمالي الحسابات'	Total accounts	Total des comptes
+أضف خطوطًا مرجعية لحدود الفراغات	Add reference lines for space boundaries	Ajoutez des lignes de référence pour les limites d'espaces
+إضافة الفراغات إلى الطابق الحالي	Add spaces to the current floor	Ajouter les espaces au niveau actuel
+استخدام الفراغ للمراجعة السعودية	Space use for Saudi review	Usage de l'espace pour la vérification saoudienne
+استخدم المدينة في التحقق السعودي	Use the city in Saudi checks	Utiliser la ville dans les contrôles saoudiens
+اشتراطات بلدية · نتائج استرشادية	Municipal requirements · indicative results	Exigences municipales · résultats indicatifs
+اقترح المدينة باستخدام ai المحلي	Suggest the city with local ai	Proposer la ville avec l'ai local
+الإزاحة بالمتر من بداية البلاطة.	Offset in metres from the slab start.	Décalage en mètres depuis le début de la dalle.
+البريد أو كلمة المرور غير صحيحة.	Wrong email or password.	E-mail ou mot de passe incorrect.
+انقل الإحداثيات المقترحة للتعديل	Move the proposed coordinates for editing	Transférer les coordonnées proposées pour modification
+تثبيت مؤكد (أبلغ المتصفح بإتمامه	Confirmed install (reported complete by the browser	Installation confirmée (signalée terminée par le navigateur
+تحقق من أسماء الفراغات وأبعادها.	Check the space names and dimensions.	Vérifiez les noms et dimensions des espaces.
+راجع الارتدادات في قسم المعاينة.	Check the setbacks in the preview section.	Vérifiez les reculs dans la section aperçu.
+سجّل الدخول لاستخدام ai المجاني.	Sign in to use the free ai.	Connectez-vous pour utiliser l'ai gratuite.
+فتح التطبيق المثبّت (منذ البداية	Opened the installed app (since launch	A ouvert l'application installée (depuis le lancement
+محفوظ عندنا حتى تنزّله إلى جهازك	Kept with us until you download it	Conservé chez nous jusqu'à ce que vous le téléchargiez
+مع مراجعة الضوابط المحلية للموقع	with a review of the site's local rules	avec une vérification des règles locales du site
+من الفراغات ذات الارتفاع المحدد.	of spaces with a set height.	des espaces avec une hauteur définie.
+أدخل حد U موجبًا أو اتركه فارغًا.	Enter a positive U limit or leave it empty.	Saisissez une limite U positive ou laissez vide.
+أضف الفراغات فقط إلى الرسم الحالي	Add only the spaces to the current drawing	Ajouter uniquement les espaces au dessin actuel
+أُضيفت الفراغات إلى الرسم الحالي.	Spaces added to the current drawing.	Espaces ajoutés au dessin actuel.
+إزاحة أول فراغ من جهة الشارع Y (م	First space offset from the street Y (m	Décalage du premier espace côté rue Y (m
+استبدل الإحداثيات بمواقع المعاينة	Replace coordinates with preview positions	Remplacer les coordonnées par les positions de l'aperçu
+الأبعاد المدخلة صافية بعد التشطيب	Entered dimensions are net, after finishes	Les dimensions saisies sont nettes, après finitions
+العمائر السكنية والسكنية التجارية	Residential and mixed-use buildings	Immeubles résidentiels et mixtes
+النموذج: Llama # #B (Workers AI).	Model: Llama # #B (Workers AI).	Modèle : Llama # #B (Workers AI).
+تصدير الجدران والبلاطات والفراغات	Export walls, slabs and spaces	Exporter murs, dalles et espaces
+تعذّر حساب التقاطعات لهذا النموذج	Could not compute intersections for this model	Impossible de calculer les intersections de ce modèle
+جُهّز ملف BCF. استخدم معه ملف IFC	BCF file ready. Use it with the IFC file	Fichier BCF prêt. Utilisez-le avec le fichier IFC
+حجم التكرار المخصوم عند التقاطعات	Duplicate volume deducted at intersections	Volume en double déduit aux intersections
+حُسبت التجميعة وحُفظت في المشروع.	Assembly calculated and saved in the project.	Composition calculée et enregistrée dans le projet.
+رمز الاستعادة أو البريد غير صحيح.	Wrong recovery code or email.	Code de récupération ou e-mail incorrect.
+م. عدّل المقاسات من خصائص الجدار.	m. Edit the sizes in the wall properties.	m. Modifiez les dimensions dans les propriétés du mur.
+مدة بقاء المشروع بعد تنزيله (أيام	Days a project is kept after download (days	Durée de conservation après téléchargement (jours
+أدخل سماكة وأبعادًا صالحة للبلاطة.	Enter a valid slab thickness and dimensions.	Saisissez une épaisseur et des dimensions de dalle valides.
+الارتدادات من حدود الأرض المستطيلة	Setbacks from the rectangular plot boundaries	Reculs depuis les limites rectangulaires du terrain
+الارتفاع للعرض الثلاثي (م، اختياري	Height for 3D view (m, optional	Hauteur pour la vue 3D (m, facultatif
+الحد الأدنى الحسابي لمواقف المحلات	Calculated minimum shop parking	Minimum calculé de stationnement des commerces
+المستخدمون حسب المدينة (كما كتبوها	Users by city (as entered	Utilisateurs par ville (tel que saisi
+المواقف المخصصة للشقق داخل الملكية	Parking assigned to apartments on the plot	Stationnement attribué aux appartements sur la parcelle
+حدّد سماكة الجدار من خصائصه أولاً.	Set the wall thickness in its properties first.	Définissez d'abord l'épaisseur du mur dans ses propriétés.
+حساب العزل ومعامل انتقال الحرارة U	Insulation and U-value calculation	Calcul de l'isolation et du coefficient U
+حصر التوزيع ضمن الارتدادات المدخلة	Keep the layout within the entered setbacks	Limiter la disposition aux reculs saisis
+خطوط حدود الفراغات في الطابق النشط	Space boundary lines on the active floor	Lignes de limites d'espaces au niveau actif
+لم يظهر تداخل ضمن الجدران المفحوصة	No clash among the checked walls	Aucun conflit parmi les murs contrôlés
+مخطط الطابق للمراجعة. القيم بالمتر	Floor plan for review. Values in metres	Plan du niveau pour vérification. Valeurs en mètres
+مسار المراجعة حسب البيانات المدخلة	Review path based on the entered data	Parcours de vérification selon les données saisies
+نطاق نظام تطبيق كود البناء السعودي	Scope of the Saudi Building Code enforcement regulation	Portée de la réglementation d'application du Code saoudien
+W/K · الأبواب والنوافذ ذات البيانات	W/K · doors and windows with data	W/K · portes et fenêtres renseignées
+اكتب رقم النسخة التي تريد استعادتها	Type the number of the version to restore	Saisissez le numéro de la version à restaurer
+الطرز المعمارية السعودية التسعة عشر	The nineteen Saudi architectural styles	Les dix-neuf styles architecturaux saoudiens
+الموجهات التصميمية للعمارة السعودية	Saudi architecture design guidelines	Directives de conception de l'architecture saoudienne
+جارٍ البحث عن اسم المدينة في الوصف.	Looking for the city name in the description.	Recherche du nom de la ville dans la description.
+لا توجد مشاريع في السحابة بعد. اضغط	No projects in the cloud yet. Press	Aucun projet dans le cloud pour l'instant. Appuyez sur
+مجموع الأبواب والنوافذ ذات البيانات	Total of doors and windows with data	Total des portes et fenêtres renseignées
+معاينة للمراجعة بمقياس نسبي · الأرض	Review preview at relative scale · plot	Aperçu de vérification à échelle relative · terrain
+ملء الشاشة غير مدعوم في هذا المتصفح	Full screen is not supported in this browser	Le plein écran n'est pas pris en charge par ce navigateur
+أدخل أيضًا عدد غرف النوم في المشروع.	Also enter the number of bedrooms in the project.	Saisissez aussi le nombre de chambres du projet.
+الارتداد عن الواجهة الأمامية المدخلة	Setback from the entered front facade	Recul par rapport à la façade avant saisie
+الحد الأقصى للفراغات في الصف المقترح	Maximum spaces in the proposed row	Nombre maximal d'espaces dans la rangée proposée
+القياس يبلغ الحد المرجعي أو يتجاوزه.	The measurement meets or exceeds the reference limit.	La mesure atteint ou dépasse la limite de référence.
+المساحة التجارية المعتمدة للحساب (م²	Commercial area used for the calculation (m²	Surface commerciale retenue pour le calcul (m²
+انتقال الحرارة عند درجات تصميم محددة	Heat transfer at set design temperatures	Transfert thermique aux températures de calcul définies
+تحوّل الخط إلى جدار على الطابق نفسه.	The line became a wall on the same floor.	La ligne est devenue un mur au même niveau.
+تغيّرت قائمة الفراغات. أعد المعاينة.	The spaces list changed. Preview again.	La liste des espaces a changé. Relancez l'aperçu.
+راجع الأبعاد الناقصة أو المتعارضة في	Check missing or conflicting dimensions in	Vérifiez les dimensions manquantes ou contradictoires dans
+عدد أدوار المبنى وفق المستند المعتمد	Number of storeys per the approved document	Nombre de niveaux selon le document approuvé
+غير محفوظ في السحابة · افتح «مشاريعي	Not saved to the cloud · open «My projects	Non enregistré dans le cloud · ouvrez «Mes projets
+قياسات العمائر السكنية للبناء الجديد	Residential building measurements for new builds	Mesures d'immeubles résidentiels neufs
+كلمة المرور قصيرة: # أحرف على الأقل.	Password too short: at least # characters.	Mot de passe trop court : au moins # caractères.
+كم يبلغ عرض الأرض على الشارع بالمتر؟	What is the plot frontage in metres?	Quelle est la façade du terrain en mètres ?
+م. يوضح شريط المقياس المسافة بالمتر.	m. The scale bar shows distance in metres.	m. La barre d'échelle indique la distance en mètres.
+مجسّمات المساحات حسب الأبعاد المدخلة	Space volumes from the entered dimensions	Volumes des espaces selon les dimensions saisies
+نُزّل إلى جهازك · يُحذف من عندنا بعد	Downloaded to your device · deleted from our servers in	Téléchargé sur votre appareil · supprimé de nos serveurs dans
+يتجاوز الاستيراد حدّ # عنصر للمشروع.	The import exceeds the limit of # elements per project.	L'import dépasse la limite de # éléments par projet.
+s.installs.confirmed, 'تثبيتات مؤكدة'	Confirmed installs	Installations confirmées
+أدخل إحداثيات صالحة ونقطتين مختلفتين.	Enter valid coordinates and two different points.	Saisissez des coordonnées valides et deux points différents.
+أدخل نقطتين مختلفتين بإحداثيات صالحة.	Enter two different points with valid coordinates.	Saisissez deux points différents aux coordonnées valides.
+اختر وحدة المصدر ثم أعد اختيار الملف.	Choose the source unit then pick the file again.	Choisissez l'unité source puis resélectionnez le fichier.
+تعذّرت قراءة النسخة المحلية المحفوظة.	Could not read the saved local copy.	Impossible de lire la copie locale enregistrée.
+خط إلى الطابق النشط. الوحدة في المصدر	lines to the active floor. Source unit	lignes vers le niveau actif. Unité source
+كم عدد غرف النوم المطلوبة في المشروع؟	How many bedrooms does the project need?	Combien de chambres faut-il dans le projet ?
+مجموع انتقال الحرارة للعناصر المعروضة	Total heat transfer of listed elements	Transfert thermique total des éléments listés
+نُزّل إلى جهازك · يُحذف من عندنا غداً	Downloaded to your device · deleted from our servers tomorrow	Téléchargé sur votre appareil · supprimé de nos serveurs demain
+أُضيفت الفراغات المذكورة إلى المعاينة.	The stated spaces were added to the preview.	Les espaces indiqués ont été ajoutés à l'aperçu.
+استهلكت حصتك اليومية من ai. تتجدد غداً	You used your daily ai quota. It renews tomorrow	Vous avez utilisé votre quota ai quotidien. Il se renouvelle demain
+اكتب ما تريد ويقترح لك توزيع الفراغات.	describe what you want and get a suggested layout.	décrivez votre besoin et obtenez une disposition proposée.
+الوجه العلوي للبلاطة عند منسوب الطابق.	The slab top is at the floor elevation.	Le dessus de la dalle est à l'altitude du niveau.
+تعذّر حساب تداخل البلاطات لهذا النموذج	Could not compute slab overlaps for this model	Impossible de calculer les chevauchements de dalles de ce modèle
+دائرة: اضغط المركز ثم نقطة على المحيط.	Circle: click the centre then a point on the circumference.	Cercle : cliquez sur le centre puis un point de la circonférence.
+مجسمات الفراغات ذات الارتفاعات المحددة	Volumes of spaces with set heights	Volumes des espaces aux hauteurs définies
+نُزّل إلى جهازك · يُحذف من عندنا اليوم	Downloaded to your device · deleted from our servers today	Téléchargé sur votre appareil · supprimé de nos serveurs aujourd'hui
+ai يحلل الطلب… قد يستغرق ذلك بضع ثوانٍ.	ai is analysing the request… this may take a few seconds.	L'ai analyse la demande… cela peut prendre quelques secondes.
+s.projects.total, 'المشاريع في السحابة'	Projects in the cloud	Projets dans le cloud
+أدخل اسمًا ومنسوبًا صالحين. الحد الأقصى	Enter a valid name and elevation. Maximum	Saisissez un nom et une altitude valides. Maximum
+اكتب وصفاً أطول قليلاً لما تريد تصميمه.	Write a slightly longer description of what you want to design.	Décrivez un peu plus longuement ce que vous voulez concevoir.
+تظهر حدود الارتدادات المدخلة بخط متقطع.	Entered setback lines are shown dashed.	Les limites de recul saisies apparaissent en pointillés.
+جُهّز ملف BCF. ملاحظات نصية بلا ربط IFC	BCF file ready. Text issues without IFC links	Fichier BCF prêt. Remarques textuelles sans lien IFC
+مرجع الموجه أو الاشتراط المحلي، إن وُجد	Guideline or local requirement reference, if any	Référence de la directive ou exigence locale, le cas échéant
+نسبة بناء الدور الأول أو المتكرر المدخل	Entered first or typical floor coverage ratio	Taux d'emprise saisi du premier étage ou étage courant
+ارتفاع المساحة للعرض الثلاثي (م، اختياري	Area height for 3D view (m, optional	Hauteur de l'espace pour la vue 3D (m, facultatif
+اشتراطات إنشاء المباني السكنية، #-#، بند	Residential building requirements, #-#, item	Exigences de construction résidentielle, #-#, poste
+الأداء الحراري للباب أو النافذة الخارجية	Thermal performance of the external door or window	Performance thermique de la porte ou fenêtre extérieure
+تعذّر الاتصال بالخادم. تحقق من الإنترنت.	Could not reach the server. Check your internet.	Impossible de joindre le serveur. Vérifiez votre connexion.
+حد الأرض وتوزيع الفراغات بالمقياس النسبي	Plot boundary and spaces layout at relative scale	Limite du terrain et disposition des espaces à échelle relative
+حدّد الاستخدام للفراغات السكنية المعنية.	Set the use of the relevant residential spaces.	Définissez l'usage des espaces résidentiels concernés.
+حدّد نوع العمل لتحديد مسار مراجعة الكود.	Choose the work type to set the code review path.	Choisissez le type de travaux pour définir le parcours de vérification.
+حُفظت المسودة في المشروع على هذا الجهاز.	Draft saved in the project on this device.	Brouillon enregistré dans le projet sur cet appareil.
+رابط التفعيل غير صالح أو استُخدم من قبل.	The activation link is invalid or already used.	Le lien d'activation n'est pas valide ou a déjà été utilisé.
+مجموع انتقال الحرارة للعناصر المعروضة (W	Total heat transfer of listed elements (W	Transfert thermique total des éléments listés (W
+مرجع الحد: الإصدار والمادة وتاريخ النفاذ	Limit reference: edition, article and effective date	Référence de la limite : édition, article et date d'effet
+مسافة الإزاحة بالمتر (سالبة للجهة الأخرى	Offset distance in metres (negative for the other side	Distance de décalage en mètres (négative pour l'autre côté
+والفراغات ذات تداخل مع مسقط جدار بالذهبي	and spaces overlapping a wall plan in gold	et les espaces chevauchant un mur en doré
+تغيّر طابق الرسم أو محتواه. أعد المعاينة.	The drawing floor or its content changed. Preview again.	Le niveau de dessin ou son contenu a changé. Relancez l'aperçu.
+هذا الحساب موقوف. تواصل مع إدارة التطبيق.	This account is suspended. Contact the app administration.	Ce compte est suspendu. Contactez l'administration.
+ولا تُدفع أي تكلفة. يمكنك تعديل الحدود من	and nothing is paid. You can change the limits in	et rien n'est payé. Vous pouvez modifier les limites dans
+ومواقف المحلات إلى عدد المحلات ومساحاتها.	and shop parking needs the number and area of shops.	et le stationnement des commerces requiert leur nombre et surface.
+s.users.active_day, 'مستخدمون نشطون اليوم'	Active users today	Utilisateurs actifs aujourd'hui
+اضغط البداية ثم نقطة على القوس ثم النهاية.	Click the start, then a point on the arc, then the end.	Cliquez sur le début, un point de l'arc, puis la fin.
+السعودية، مع مراجعة الضوابط المحلية للموقع	Saudi Arabia, with a review of the site's local rules	Arabie saoudite, avec vérification des règles locales du site
+الفراغات القائمة داخل الأرض تظهر بالرمادي.	Existing spaces on the plot appear in grey.	Les espaces existants sur le terrain apparaissent en gris.
+جُهّز برنامج الفراغات. راجع البيانات أدناه	The spaces programme is ready. Review the details below	Le programme des espaces est prêt. Vérifiez les informations ci-dessous
+لا يمكن تطبيق هذا الأمر على العنصر المحدد.	This command cannot be applied to the selected element.	Cette commande ne s'applique pas à l'élément sélectionné.
+نُزّل إلى جهازك · يُحذف من عندنا بعد يومين	Downloaded to your device · deleted from our servers in two days	Téléchargé sur votre appareil · supprimé de nos serveurs dans deux jours
+وحدة الملف غير مدعومة في الاستيراد الحالي.	The file unit is not supported by the current import.	L'unité du fichier n'est pas prise en charge par l'import actuel.
+أدخل عرض الشارع والارتداد الأرضي لهذا الحد.	Enter the street width and ground setback for this boundary.	Saisissez la largeur de rue et le recul au sol pour cette limite.
+اشتراطات إنشاء المباني السكنية، #-#، البنود	Residential building requirements, #-#, items	Exigences de construction résidentielle, #-#, postes
+التقاط أطراف العناصر ومنتصفاتها ومراكزها (F	Snap to element ends, midpoints and centres (F	Accrochage aux extrémités, milieux et centres (F
+النقاط الثلاث على خط واحد، لا يمكن رسم قوس.	The three points are on one line; an arc cannot be drawn.	Les trois points sont alignés ; impossible de tracer un arc.
+بلغ المشروع الحد الأقصى للتجميعات المحفوظة.	The project reached the maximum number of saved assemblies.	Le projet a atteint le nombre maximal de compositions enregistrées.
+تغيّر المشروع أو الطابق. اختر الملف مجددًا.	The project or floor changed. Choose the file again.	Le projet ou le niveau a changé. Choisissez à nouveau le fichier.
+صافي حجم الجدران بعد خصم الفتحات والتقاطعات	Net wall volume after deducting openings and intersections	Volume net des murs après déduction des ouvertures et intersections
+مواقف الأنشطة التجارية تحتاج فحصًا مستقلًا.	Commercial parking needs a separate check.	Le stationnement commercial nécessite un contrôle distinct.
+أدخل رقمًا صالحًا ضمن الحدود المحددة للخانة.	Enter a valid number within the field's limits.	Saisissez un nombre valide dans les limites du champ.
+أُضيفت حدود الأرض والفراغات القابلة للتعديل.	Plot boundary and editable spaces added.	Limite du terrain et espaces modifiables ajoutés.
+ارسم جداراً أو مساحة أو بلاطة ليظهر المجسّم.	Draw a wall, area or slab to see the 3D model.	Dessinez un mur, un espace ou une dalle pour voir la maquette 3D.
+الإزاحة المتوازية للجدران والخطوط المستقيمة.	Parallel offset works on walls and straight lines.	Le décalage parallèle s'applique aux murs et lignes droites.
+بعدها يفتح هيا نرسم من أيقونته كتطبيق مستقل.	Hayyanarsum then opens from its icon as a standalone app.	Hayyanarsum s'ouvre ensuite depuis son icône comme une application.
+تتداخل مع فتحة أخرى أو تتجاوز ارتفاع الجدار.	it overlaps another opening or exceeds the wall height.	elle chevauche une autre ouverture ou dépasse la hauteur du mur.
+جدران بلا سماكة أو ارتفاع تظهر بقيم افتراضية	Walls without thickness or height use default values	Les murs sans épaisseur ou hauteur utilisent des valeurs par défaut
+راجع الحقول الظاهرة وأكمل البيانات المطلوبة.	Check the visible fields and complete the required data.	Vérifiez les champs affichés et complétez les données requises.
+صافي حجم البلاطات بعد خصم الفتحات والتداخلات	Net slab volume after deducting openings and overlaps	Volume net des dalles après déduction des trémies et chevauchements
+لا تصدر المنصة شهادة امتثال أو اعتماد هندسي.	The platform issues no compliance certificate or engineering approval.	La plateforme ne délivre ni certificat de conformité ni approbation d'ingénierie.
+محاولات كثيرة. انتظر قليلاً ثم أعد المحاولة.	Too many attempts. Wait a little and try again.	Trop de tentatives. Patientez un peu puis réessayez.
+مراجعة الاستدامة وكفاءة الطاقة للمبنى السكني	Sustainability and energy efficiency review for the residential building	Vérification de durabilité et d'efficacité énergétique du bâtiment résidentiel
+مساحة بناء الدور الأول أو المتكرر المدخل (م²	Entered first or typical floor built area (m²	Surface bâtie saisie du premier étage ou étage courant (m²
+أدخل مساحة غير سالبة ومقامًا موجبًا للمقارنة.	Enter a non-negative area and a positive denominator to compare.	Saisissez une surface non négative et un dénominateur positif.
+تعذّر قراءة الملف. اختر ملف DXF نصيًا صالحًا.	Could not read the file. Choose a valid text DXF file.	Lecture impossible. Choisissez un fichier DXF texte valide.
+حد ai اليومي لكل التطبيق (لتبقى الخدمة مجانية	Daily ai limit for the whole app (to keep the service free	Limite ai quotidienne pour toute l'application (pour rester gratuite
+أضف جدارًا وبلاطة بأبعاد مجسّمة لبدء المقارنة.	Add a wall and a slab with 3D dimensions to start the comparison.	Ajoutez un mur et une dalle avec des dimensions 3D pour comparer.
+احتُفظ بقائمة الفراغات التي عدّلتها أو حفظتها.	The spaces list you edited or saved was kept.	La liste des espaces modifiée ou enregistrée a été conservée.
+أدخل اسمًا ومنسوبًا صالحين. الحد الأقصى # طابق.	Enter a valid name and elevation. Maximum # floors.	Saisissez un nom et une altitude valides. Maximum # niveaux.
+أدخل عدد الوحدات السكنية لتحديد نطاق هذا البند.	Enter the number of dwelling units to set the scope of this item.	Saisissez le nombre de logements pour définir la portée de ce poste.
+اشتراطات إنشاء المباني السكنية، #-#-#، بندا # و	Residential building requirements, #-#-#, items # and	Exigences de construction résidentielle, #-#-#, postes # et
+قوس: اضغط البداية ثم نقطة على القوس ثم النهاية.	Arc: click the start, then a point on the arc, then the end.	Arc : cliquez sur le début, un point de l'arc, puis la fin.
+ينبغي التحقق من نسخته ونطاقه لدى الجهة المختصة.	Its edition and scope should be checked with the competent authority.	Son édition et sa portée doivent être vérifiées auprès de l'autorité compétente.
+أدخل قيمة صالحة لكل جهة من جهات الارتداد الأربع.	Enter a valid value for each of the four setback sides.	Saisissez une valeur valide pour chacun des quatre reculs.
+أدخل معامل U موجبًا ومرجع المنتج مع أبعاد الفتحة	Enter a positive U-value and product reference with the opening size	Saisissez un coefficient U positif et la référence produit avec les dimensions
+أضف الحد المرجعي الخاص بالمشروع لإجراء المقارنة.	Add the project's reference limit to run the comparison.	Ajoutez la limite de référence du projet pour comparer.
+اكتملت بيانات المشروع الأولية. راجعها قبل الحفظ.	Initial project details are complete. Review them before saving.	Les informations initiales du projet sont complètes. Vérifiez-les avant d'enregistrer.
+تحقق من السماكة والارتفاع وإحداثيات طرفي المحور.	Check the thickness, height and axis end coordinates.	Vérifiez l'épaisseur, la hauteur et les coordonnées des extrémités de l'axe.
+تغيّرت بيانات المشروع. أعد الفحص لتحديث النتائج.	Project details changed. Run the check again to update results.	Les informations du projet ont changé. Relancez le contrôle.
+وصلت خدمة ai المجانية إلى حدها اليومي. جرّب غداً	The free ai service reached its daily limit. Try tomorrow	Le service ai gratuit a atteint sa limite quotidienne. Réessayez demain
+يوجد حساب بهذا البريد. سجّل الدخول بدلاً من ذلك.	An account with this email exists. Sign in instead.	Un compte existe avec cet e-mail. Connectez-vous plutôt.
+أكمل عرض الأرض وعمقها. في وضع غرف النوم المتماثلة	Complete the plot width and depth. In identical bedrooms mode	Complétez la largeur et la profondeur du terrain. En mode chambres identiques
+تطبيق الشرط على الموقع وتاريخ نفاذه قيد المراجعة.	Applying the requirement to the site and its effective date are under review.	L'application de l'exigence au site et sa date d'effet sont à vérifier.
+تعذّر تصدير المعاينة. راجع الأبعاد وأعد المعاينة.	Could not export the preview. Check the dimensions and preview again.	Export de l'aperçu impossible. Vérifiez les dimensions et relancez.
+لا توجد نسخ سابقة لهذا المشروع بعد. تُحفظ نسخة كل	No previous versions of this project yet. A version is saved every	Pas encore de versions précédentes. Une version est enregistrée toutes les
+استخدم رمز الاستعادة الذي ظهر لك عند إنشاء الحساب.	Use the recovery code shown when you created the account.	Utilisez le code de récupération affiché à la création du compte.
+تُضاف الخطوط المستقيمة كخطوط مرجعية قابلة للتعديل.	Straight lines are added as editable reference lines.	Les lignes droites sont ajoutées comme lignes de référence modifiables.
+تحقق من درجات التصميم ومرجعها وتوافر نتائج للعناصر.	Check the design temperatures, their reference and element results.	Vérifiez les températures de calcul, leur référence et les résultats.
+تعذّر تجهيز ملف BCF. يمكنك تنزيل التقرير بصيغة CSV.	Could not prepare the BCF file. You can download the report as CSV.	Préparation du BCF impossible. Vous pouvez télécharger le rapport en CSV.
+عناصر الجدران والبلاطات والفراغات المشمولة بالتصدير	Wall, slab and space elements included in the export	Éléments murs, dalles et espaces inclus dans l'export
+مثال: كبّر المجلس إلى # × # م وأضف دورة مياه للضيوف	Example: make the majlis # × # m and add a guest WC	Exemple : agrandir le majlis à # × # m et ajouter un WC invités
+مسقط أفقي كامل للجدار؛ الفتحات والمناسيب خارج الفحص	Full wall plan; openings and elevations not checked	Plan complet du mur ; ouvertures et altitudes non contrôlées
+هذه المقارنة تخص العمائر السكنية والسكنية التجارية.	This comparison applies to residential and mixed-use buildings.	Cette comparaison concerne les immeubles résidentiels et mixtes.
+الذهبي يشير إلى التداخل مع المسقط الكامل لجدار قائم.	Gold marks overlap with the full plan of an existing wall.	Le doré indique un chevauchement avec le plan complet d'un mur existant.
+النتائج الأولية لا تُستخدم للتنفيذ دون مراجعة مهنية.	Initial results must not be used for construction without professional review.	Les résultats initiaux ne doivent pas servir à l'exécution sans vérification professionnelle.
+تحقق من السماكة والارتفاع وإحداثيات الخطوط المرجعية.	Check the thickness, height and reference line coordinates.	Vérifiez l'épaisseur, la hauteur et les coordonnées des lignes de référence.
+تعذّر الحفظ المحلي. صدّر ملف JSON للاحتفاظ بالمسودة.	Local save failed. Export a JSON file to keep the draft.	Échec de l'enregistrement local. Exportez un JSON pour garder le brouillon.

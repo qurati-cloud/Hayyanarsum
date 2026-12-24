@@ -1,0 +1,230 @@
+ai يحلل الطلب	ai is analysing the request	L'ai analyse la demande
+أدخل الارتفاع	Enter the height	Saisissez la hauteur
+أقل من المرجع	below the reference	inférieur à la référence
+أوامر التعديل	Edit commands	Commandes de modification
+إزالة الإدارة	Remove admin	Retirer l'admin
+الجدار المحدد	Selected wall	Mur sélectionné
+الحجم الهندسي	Geometric volume	Volume géométrique
+الزوار يومياً	Daily visitors	Visiteurs par jour
+الساحل الشرقي	Eastern coast	Côte est
+الطابق الأرضي	Ground floor	Rez-de-chaussée
+العزل الحراري	Thermal insulation	Isolation thermique
+النسخ السابقة	Previous versions	Versions précédentes
+تعذّر التحميل	Could not load	Chargement impossible
+تعذّر التنفيذ	Could not run	Exécution impossible
+جُهّز ملف IFC	IFC file ready	Fichier IFC prêt
+حالات التداخل	Clashes	Conflits
+حد فراغ مرجعي	Reference space boundary	Limite d'espace de référence
+حفظ الإعدادات	Save settings	Enregistrer les paramètres
+حُدّث الجدار.	Wall updated.	Mur mis à jour.
+حُدّث الطابق.	Floor updated.	Niveau mis à jour.
+حُذفت الفتحة.	Opening deleted.	Ouverture supprimée.
+حُفظت الفتحة.	Opening saved.	Ouverture enregistrée.
+خط DXF المحدد	Selected DXF line	Ligne DXF sélectionnée
+رؤية السعودية	Saudi Vision	Vision saoudienne
+رسم متعامد (F	Ortho drawing (F	Dessin orthogonal (F
+رمز الاستعادة	Recovery code	Code de récupération
+طريقة التوزيع	Layout method	Méthode de disposition
+عدد غرف النوم	Number of bedrooms	Nombre de chambres
+عرض الشارع (م	Street width (m	Largeur de la rue (m
+عرض الغرفة (م	Room width (m	Largeur de la pièce (m
+عمق الغرفة (م	Room depth (m	Profondeur de la pièce (m
+عنصر للمشروع.	elements for the project.	éléments pour le projet.
+فتحات البلاطة	Slab openings	Trémies de dalle
+فحص التداخلات	Clash check	Détection des conflits
+قياس الارتداد	Setback measurement	Mesure du recul
+لا يوجد تحديد	Nothing selected	Aucune sélection
+مساحة التداخل	Overlap area	Surface de chevauchement
+مساحة الفتحات	Openings area	Surface des ouvertures
+معرّف البلاطة	Slab ID	Identifiant de la dalle
+معلومات ناقصة	Missing information	Informations manquantes
+نطاق المراجعة	Review scope	Périmètre de la vérification
+واحات الأحساء	Al-Ahsa oases	Oasis d'Al-Ahsa
+والحد المرجعي	and the reference limit	et la limite de référence
+إدراج بالأبعاد	Insert by dimensions	Insérer par dimensions
+إزالة هذا الحد	Remove this boundary	Retirer cette limite
+اتجاه الانتقال	Heat flow direction	Sens du flux
+ارتفاع النص (م	Text height (m	Hauteur du texte (m
+اشتراطات بلدية	Municipal requirements	Exigences municipales
+التحقق السعودي	Saudi checks	Contrôles saoudiens
+الحد في المرجع	Limit in the reference	Limite dans la référence
+الشكل غير صالح	Invalid shape	Forme non valide
+المادة الثانية	Article two	Article deux
+بيانات المشروع	Project details	Informations du projet
+بيشة الصحراوية	Bisha desert	Désert de Bisha
+حُفظت بياناتك.	Your details were saved.	Vos informations ont été enregistrées.
+دقائق من العمل	minutes of work	minutes de travail
+سياسة الخصوصية	Privacy policy	Politique de confidentialité
+شروط الاستخدام	Terms of use	Conditions d'utilisation
+صافي الحجم (م³	Net volume (m³	Volume net (m³
+عدّل بالمحادثة	Edit by chat	Modifier par conversation
+فرق الحرارة (K	Temperature difference (K	Écart de température (K
+فقد إلى الخارج	loss to the outside	déperdition vers l'extérieur
+لا توجد عناصر.	No elements.	Aucun élément.
+لعناصر المبنى.	for building elements.	pour les éléments du bâtiment.
+معاينة التوزيع	Preview layout	Aperçu de la disposition
+ممر داخلي سكني	Residential corridor	Couloir résidentiel
+نتيجة المراجعة	Review result	Résultat de la vérification
+وليست تقديراً.	and are not estimates.	et ne sont pas des estimations.
+ومقاومتي السطح	and the two surface resistances	et les deux résistances superficielles
+أبعاد غرف النوم	Bedroom dimensions	Dimensions des chambres
+أحرف على الأقل.	characters minimum.	caractères minimum.
+أُضيف قياس بطول	Measurement added, length	Mesure ajoutée, longueur
+إحداثيات مقترحة	Suggested coordinates	Coordonnées proposées
+إخفاء معاينة #D	Hide #D preview	Masquer l'aperçu #D
+اختر عند الحاجة	Choose if needed	Choisir si nécessaire
+اضغط مكان النص.	Click where the text goes.	Cliquez à l'emplacement du texte.
+افحص الاشتراطات	Check requirements	Vérifier les exigences
+الأجزاء المصمتة	Solid parts	Parties pleines
+الارتداد المقاس	Measured setback	Recul mesuré
+الجدران المؤهلة	Eligible walls	Murs éligibles
+الصفوف والإزاحة	Rows and offset	Rangées et décalage
+المدينة المنورة	Madinah	Médine
+المساحة الصافية	Net area	Surface nette
+النجدية الشرقية	Eastern Najdi	Najdi oriental
+النسبة المحسوبة	Calculated ratio	Ratio calculé
+النسخة السعودية	Saudi edition	Édition saoudienne
+الهوية المكانية	Place identity	Identité du lieu
+باب على جدار (D	Door on wall (D	Porte sur mur (D
+بداية البلاطة X	Slab start X	Début de dalle X
+بداية البلاطة Y	Slab start Y	Début de dalle Y
+بلغ المشروع حدّ	The project reached the limit of	Le projet a atteint la limite de
+تعديل الإعدادات	Settings change	Modification des paramètres
+تغيير الاستخدام	Change of use	Changement d'usage
+سعر الوحدة (ر.س	Unit price (SAR	Prix unitaire (SAR
+سماكة الجدار (م	Wall thickness (m	Épaisseur du mur (m
+طلبات ai يومياً	Daily ai requests	Requêtes ai par jour
+غرف نوم متماثلة	Identical bedrooms	Chambres identiques
+كلمة مرور جديدة	New password	Nouveau mot de passe
+كلمة مرور مؤقتة	Temporary password	Mot de passe temporaire
+متعدد الخطوط (P	Polyline (P	Polyligne (P
+مساحة الأرض (م²	Plot area (m²	Surface du terrain (m²
+مسودة استرشادية	Indicative draft	Brouillon indicatif
+موقفًا، والمدخل	parking spaces, and the entrance	places, et l'entrée
+نتائج استرشادية	Indicative results	Résultats indicatifs
+نُزّل إلى جهازك	Downloaded to your device	Téléchargé sur votre appareil
+يتداخل الفراغان	The two spaces overlap	Les deux espaces se chevauchent
+R الكلية (م²·K/W	Total R (m²·K/W	R total (m²·K/W
+أهداف استراتيجية	Strategic goals	Objectifs stratégiques
+إزاحة متوازية (O	Parallel offset (O	Décalage parallèle (O
+إضافة حدّ للقطعة	Add a plot boundary	Ajouter une limite de parcelle
+إنشاء حساب مجاني	Create a free account	Créer un compte gratuit
+ارتفاع الجدار (م	Wall height (m	Hauteur du mur (m
+ارتفاع الفتحة (م	Opening height (m	Hauteur de l'ouverture (m
+اضغط زر المشاركة	Tap the Share button	Touchez le bouton Partager
+اكتب اسم المدينة	Type the city name	Saisissez le nom de la ville
+اكتساب من الخارج	gain from outside	apport depuis l'extérieur
+الأبواب والنوافذ	Doors and windows	Portes et fenêtres
+الأكواد والأنظمة	Codes and regulations	Codes et réglementations
+الاستخدام السكني	Residential use	Usage résidentiel
+البلاطات المؤهلة	Eligible slabs	Dalles éligibles
+التحليل الإنشائي	Structural analysis	Analyse structurelle
+التقاط أطراف DXF	DXF endpoint snap	Accrochage extrémités DXF
+التقاط ربع دائرة	Quadrant snap	Accrochage quadrant
+الجدران المفحوصة	Checked walls	Murs contrôlés
+الطوابق والطبقات	Floors and layers	Niveaux et calques
+العمارة السعودية	Saudi architecture	Architecture saoudienne
+القياسات الأفقية	Horizontal measurements	Mesures horizontales
+الكميات والتكلفة	Quantities and cost	Quantités et coût
+المساحة الهندسية	Geometric area	Surface géométrique
+النجدية الشمالية	Northern Najdi	Najdi septentrional
+تنزيل كل بياناتي	Download all my data	Télécharger toutes mes données
+ثم احفظ المشروع.	then save the project.	puis enregistrez le projet.
+جدار حدود الفراغ	Space boundary wall	Mur de limite d'espace
+حد مرجعي للتوزيع	Reference boundary for layout	Limite de référence pour la disposition
+حفظ فتحة البلاطة	Save slab opening	Enregistrer la trémie
+حُفظت الإعدادات.	Settings saved.	Paramètres enregistrés.
+درجتان متساويتان	Two equal values	Deux valeurs égales
+دورة مياه (مرحاض	WC (toilet	WC (toilettes
+دُوّر العنصر #°.	Element rotated #°.	Élément pivoté de #°.
+سماكة البلاطة (م	Slab thickness (m	Épaisseur de la dalle (m
+صافي المساحة (م²	Net area (m²	Surface nette (m²
+عرض الرسم كاملاً	Show the whole drawing	Afficher tout le dessin
+كم يبلغ الارتداد	What is the setback	Quel est le recul
+لا تظهر مرة أخرى	Don't show again	Ne plus afficher
+لا يمكن رسم قوس.	An arc cannot be drawn.	Impossible de tracer un arc.
+م، والحد المرجعي	m, and the reference limit	m, et la limite de référence
+مرجع الطريقة ISO	ISO method reference	Référence de méthode ISO
+مع الفراغ القائم	with the existing space	avec l'espace existant
+معامل الانتقال U	U-value	Coefficient U
+نسيت كلمة المرور	Forgot password	Mot de passe oublié
+وأضفه إلى الرسم.	and add it to the drawing.	et ajoutez-le au dessin.
+والقيمة المرجعية	and the reference value	et la valeur de référence
+⬇ تثبيت هيا نرسم	⬇ Install Hayyanarsum	⬇ Installer Hayyanarsum
+U المحسوب (W/m²·K	Calculated U (W/m²·K	U calculé (W/m²·K
+استخدم هذه القيمة	Use this value	Utiliser cette valeur
+البريد الإلكتروني	Email	E-mail
+البيانات المطلوبة	Required data	Données requises
+التعاون والحسابات	Collaboration and accounts	Collaboration et comptes
+التقاط طرف خط DXF	DXF line endpoint snap	Accrochage extrémité de ligne DXF
+التقاط نقطة طرفية	Endpoint snap	Accrochage extrémité
+الحجازية الساحلية	Coastal Hijazi	Hijazi côtier
+الحجم المشترك (م³	Shared volume (m³	Volume commun (m³
+الحجم الهندسي (م³	Geometric volume (m³	Volume géométrique (m³
+الزوار حسب الدولة	Visitors by country	Visiteurs par pays
+المساحات المجسّمة	3D spaces	Espaces en 3D
+المقاومة الكلية R	Total resistance R	Résistance totale R
+الموصلية λ (W/m·K	Conductivity λ (W/m·K	Conductivité λ (W/m·K
+انتقال الحرارة (W	Heat transfer (W	Transfert thermique (W
+تحريك مساحة العمل	Pan the workspace	Déplacer l'espace de travail
+تدوير #° (Shift+R	Rotate #° (Shift+R	Pivoter #° (Maj+R
+تعديل حالة مستخدم	User status change	Modification du statut d'un utilisateur
+تعيين كلمة المرور	Set password	Définir le mot de passe
+تغيير كلمة المرور	Change password	Changer le mot de passe
+تفعيل حساب المدير	Admin account activation	Activation du compte admin
+حذف الطابق الفارغ	Delete empty floor	Supprimer le niveau vide
+حذف درجات التصميم	Delete design temperatures	Supprimer les températures de calcul
+حسابك في هيا نرسم	Your Hayyanarsum account	Votre compte Hayyanarsum
+حصر أحجام الجدران	Wall volume take-off	Métré des volumes de murs
+ذُكرت قيم مختلفة.	Different values were given.	Des valeurs différentes ont été indiquées.
+عدّل موقع أحدهما.	Move one of them.	Déplacez l'un des deux.
+عزل العنصر المحدد	Selected element insulation	Isolation de l'élément sélectionné
+كلمة المرور قصيرة	The password is too short	Le mot de passe est trop court
+كيف يبقى مجانياً؟	How does it stay free?	Comment reste-t-il gratuit ?
+م · Enter للتأكيد	m · Enter to confirm	m · Entrée pour confirmer
+م²، والحد المرجعي	m², and the reference limit	m², et la limite de référence
+مساحة التداخل (م²	Overlap area (m²	Surface de chevauchement (m²
+مساحة الفتحات (م²	Openings area (m²	Surface des ouvertures (m²
+مقارنات استرشادية	Indicative comparisons	Comparaisons indicatives
+نافذة على جدار (N	Window on wall (N	Fenêtre sur mur (N
+نقل العنصر المحدد	Move selected element	Déplacer l'élément sélectionné
+هندسة تبدأ بفكرة.	Engineering begins with an idea.	L'ingénierie commence par une idée.
+احفظ رمز الاستعادة	Save your recovery code	Conservez votre code de récupération
+الأجهزة حسب النظام	Devices by platform	Appareils par système
+الإعدادات والمحتوى	Settings and content	Paramètres et contenu
+الارتداد المقاس (م	Measured setback (m	Recul mesuré (m
+البلدية أو الأمانة	Municipality or Amanah	Municipalité ou Amanah
+التجميعات المحفوظة	Saved assemblies	Compositions enregistrées
+التجميعة أو المرجع	Assembly or reference	Composition ou référence
+التصدير والاستيراد	Export and import	Export et import
+العودة إلى التطبيق	Back to the app	Retour à l'application
+الكيانات المستبعدة	Excluded entities	Entités exclues
+النتيجة غير صالحة.	The result is invalid.	Le résultat n'est pas valide.
+تحديث الطابق النشط	Update active floor	Mettre à jour le niveau actif
+تنزيل المعاينة DXF	Download DXF preview	Télécharger l'aperçu DXF
+حدث خطأ غير متوقع.	An unexpected error occurred.	Une erreur inattendue s'est produite.
+حدّد عنصراً أولاً.	Select an element first.	Sélectionnez d'abord un élément.
+حذف الفتحة المحددة	Delete selected opening	Supprimer l'ouverture sélectionnée
+حصر أحجام البلاطات	Slab volume take-off	Métré des volumes de dalles
+درج، مصعد، أو غيره	Stairs, lift, or other	Escalier, ascenseur ou autre
+ذُكرت قيم متعارضة.	Conflicting values were given.	Des valeurs contradictoires ont été indiquées.
+سالبة للجهة الأخرى	negative for the other side	négative pour l'autre côté
+سجّل الدخول أولاً.	Sign in first.	Connectez-vous d'abord.
+شارع جانبي أو خلفي	Side or rear street	Rue latérale ou arrière
+صمّم من وصف مشروعك	Design from your project description	Concevez à partir de la description de votre projet
+عمارة سكنية تجارية	Mixed residential-commercial building	Immeuble mixte résidentiel-commercial
+قواعد قابلة للتتبع	Traceable rules	Règles traçables
+كود البناء السعودي	Saudi Building Code	Code saoudien du bâtiment
+لا مكان للفتحة هنا	No room for the opening here	Pas de place pour l'ouverture ici
+مرجع بيانات المنتج	Product data reference	Référence des données produit
+مرجع درجات التصميم	Design temperature reference	Référence des températures de calcul
+نُسخ العنصر وأُزيح	Element copied and offset	Élément copié et décalé
+يُحذف من عندنا بعد	deleted from our servers in	supprimé de nos serveurs dans
+أدوات الرسم السريعة	Quick drawing tools	Outils de dessin rapides
+أُضيفت مساحة بأبعاد	Area added with dimensions	Espace ajouté aux dimensions
+احسب واحفظ التجميعة	Calculate and save assembly	Calculer et enregistrer la composition
+اسم المكتب (اختياري	Office name (optional	Nom du cabinet (facultatif
+اقترب من طرف خط DXF	Move close to a DXF line end	Approchez-vous d'une extrémité de ligne DXF
+البعد من البداية (م	Distance from start (m	Distance depuis le début (m
+التقاط الشبكة · # م	Grid snap · # m	Accrochage grille · # m
+الرسم ثنائي الأبعاد	2D drawing	Dessin 2D

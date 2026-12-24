@@ -6,7 +6,7 @@ import worker from '../src/worker.js';
 import { fakeEnv } from './fake-cf.mjs';
 
 const root = new URL('..', import.meta.url).pathname;
-const types = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.png': 'image/png', '.webmanifest': 'application/manifest+json' };
+const types = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.png': 'image/png', '.webmanifest': 'application/manifest+json', '.json': 'application/json; charset=utf-8' };
 const program = {
   kind: 'villa', city: 'الرياض', frontage: 20, depth: 30, storeys: 2, setbacks: { front: 3, rear: null, left: 2, right: 2 },
   floors: [

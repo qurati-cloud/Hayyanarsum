@@ -30,7 +30,7 @@ th{color:#555;font-weight:600;background:#fafaf7}
 .row-actions button{padding:3px 8px;font-size:.78rem}
 </style></head><body>
 <div class="admin-wrap">
-  <div class="admin-head"><img src="icons/icon-192.png" alt=""><h1>لوحة إدارة هيا نرسم</h1><span class="spacer"></span><span id="who"></span><a href="/">العودة إلى التطبيق</a></div>
+  <div class="admin-head"><img src="icons/icon-192.png" alt=""><h1>لوحة إدارة هيا نرسم</h1><span class="spacer"></span><select data-lang-select class="lang-select" aria-label="Language / اللغة"></select><span id="who"></span><a href="/">العودة إلى التطبيق</a></div>
   <div id="login" class="card" hidden>
     <h3>دخول المدير</h3>
     <p id="loginNote" class="muted">سجّل الدخول بحسابك في التطبيق. هذه اللوحة تعمل فقط لحسابات المديرين.</p>
@@ -61,5 +61,5 @@ th{color:#555;font-weight:600;background:#fafaf7}
     <section data-panel="audit" hidden><div class="card"><div id="auditTable"></div></div></section>
   </div>
 </div>
-<script type="module" src="admin.js"></script>
+<script type="module" src="admin.js"></script><script type="module" src="i18n.js"></script>
 </body></html>

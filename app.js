@@ -1349,7 +1349,7 @@ aiCityButton.onclick = async () => {
     aiCityApply.hidden = !citySuggestion;
   } catch {
     if (cityRequest === controller) aiCityStatus.textContent =
-      'تعذّر الاتصال بنموذج AI المحلي. يمكنك متابعة الاستخراج المحلي وتعبئة المدينة يدويًا.';
+      'تعذّر الاتصال بنموذج ai المحلي. يمكنك متابعة الاستخراج المحلي وتعبئة المدينة يدويًا.';
   } finally {
     if (cityRequest === controller) {
       cityRequest = undefined;
