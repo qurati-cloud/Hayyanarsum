@@ -204,6 +204,31 @@ export function wallQuantities(wall) {
   return { grossArea, openingArea, netArea, netVolume: netArea * wall.thickness };
 }
 
+// Solid prisms for the 3D viewer. Walls without thickness/height get preview defaults
+// (0.2 m × 3 m), rooms without a height show as a thin floor plate. Plan y becomes world z.
+export function modelPrisms(shapes, levels = [groundLevel]) {
+  const prisms = [];
+  for (const shape of shapes) {
+    const level = elementLevel(shape, levels);
+    if (!level || !valid(shape)) continue;
+    const e = level.elevation;
+    if (shape.type === 'wall') {
+      const preview = shape.thickness == null || !validHeight(shape.z);
+      const wall = { ...shape, thickness: shape.thickness ?? 0.2, z: validHeight(shape.z) ? shape.z : 3, openings: shape.openings ?? [] };
+      for (const part of wallParts(wall)) prisms.push({ id: shape.id, type: 'wall', layer: shape.layer, preview, base: part.base, bottom: e + part.bottom, top: e + part.top });
+    } else if (shape.type === 'slab') {
+      for (const part of slabParts(shape)) prisms.push({ id: shape.id, type: 'slab', layer: shape.layer, base: part.base, bottom: e + part.bottom, top: e });
+    } else if (shape.type === 'room') {
+      const { x, y, w, h } = shape;
+      const base = [[x, y], [x + w, y], [x + w, y + h], [x, y + h]];
+      prisms.push(validHeight(shape.z)
+        ? { id: shape.id, type: 'room', layer: shape.layer, base, bottom: e, top: e + shape.z, volume: true }
+        : { id: shape.id, type: 'room', layer: shape.layer, base, bottom: e, top: e + 0.03 });
+    }
+  }
+  return prisms;
+}
+
 export function roomProjection(shapes, degrees, levels = [groundLevel]) {
   const angle = degrees * Math.PI / 180;
   const cosine = Math.cos(angle);

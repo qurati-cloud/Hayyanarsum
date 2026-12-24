@@ -7,7 +7,7 @@ import { cleanAssembly, cleanThermalAssemblies, compareAssembly, elementThermalK
   evaluateEnvelopeElement, evaluateEnvelopeOpening, cleanTransmissionScenario, evaluateTransmission, thermalKinds } from './thermal.js';
 import { slabVolumeSummary, wallVolumeSummary } from './wall-volume.js';
 import { cleanSaudiInputs, residentialRoomMetadata, residentialSpaceRules, saudiModelReview, saudiEdgeKinds, saudiNumberFields, saudiProjectReview, saudiSources, saudiTextFields } from './engine.js';
-import{normalizeNumericInput,snap,nearestCadEndpoint,cleanMeasurements,measureSegment,measurementLimit,planView,area,isLinear,wallFromCadLine,isRoomEdge,wallsFromRoomEdges,slabNetArea,slabOpeningArea,slabVolume,length,totalArea,valid,validHeight,wallFootprint,wallSpans,wallQuantities,roomProjection,groundLevel,validateLevels,elementLevel,compliance,dxf}from'./engine.js';import{makeCad,cleanCad,cadLength,arcPath,arcFrom3,nearestSnap,orthogonal,atDistance,moveShape,rotateShape,mirrorShape,offsetShape,shapeCenter,wallHit}from'./cad.js';import{aspectFit,zoomAt,panBy,screenToView}from'./viewport.js';const $=x=>document.getElementById(x),NS='http://www.w3.org/2000/svg',PX=40,C={'CAD-REF':'#47677b','A-WALL':'#0e5a40','S-COLS':'#a8792a','S-SLAB':'#91754a','E-POWR':'#d8831d','M-HVAC':'#3486a7','P-WATR':'#326ad1'};let S={schema:2,levels:[groundLevel],activeLevel:'ground',project:{},shapes:[],measurements:[],prices:{},selected:null,tool:'select'},past=[],next=[],start=null;
+import{normalizeNumericInput,snap,nearestCadEndpoint,cleanMeasurements,measureSegment,measurementLimit,planView,area,isLinear,wallFromCadLine,isRoomEdge,wallsFromRoomEdges,slabNetArea,slabOpeningArea,slabVolume,length,totalArea,valid,validHeight,wallFootprint,wallSpans,wallQuantities,roomProjection,groundLevel,validateLevels,elementLevel,compliance,dxf,modelPrisms}from'./engine.js';import{createViewer}from'./viewer3d.js';import{makeCad,cleanCad,cadLength,arcPath,arcFrom3,nearestSnap,orthogonal,atDistance,moveShape,rotateShape,mirrorShape,offsetShape,shapeCenter,wallHit}from'./cad.js';import{aspectFit,zoomAt,panBy,screenToView}from'./viewport.js';const $=x=>document.getElementById(x),NS='http://www.w3.org/2000/svg',PX=40,C={'CAD-REF':'#47677b','A-WALL':'#0e5a40','S-COLS':'#a8792a','S-SLAB':'#91754a','E-POWR':'#d8831d','M-HVAC':'#3486a7','P-WATR':'#326ad1'};let S={schema:2,levels:[groundLevel],activeLevel:'ground',project:{},shapes:[],measurements:[],prices:{},selected:null,tool:'select'},past=[],next=[],start=null;
 let fitDrawing = false;
 let userView = null;
 let snapCadEndpoints = false;
@@ -2156,8 +2156,24 @@ try {
 } catch {
   $('mode').textContent = 'تعذّرت قراءة النسخة المحلية المحفوظة.';
 }
+let viewer3d;
 function render3d() {
   if ($('preview3d').hidden) return;
+  if (viewer3d === undefined) {
+    viewer3d = createViewer($('gl3d'));
+    $('gl3dWrap').hidden = !viewer3d;
+    $('svg3dWrap').hidden = Boolean(viewer3d);
+  }
+  if (viewer3d) {
+    const prisms = modelPrisms(S.shapes, S.levels);
+    viewer3d.update(prisms, S.selected);
+    const count = type => new Set(prisms.filter(p => p.type === type).map(p => p.id)).size;
+    const previewWalls = new Set(prisms.filter(p => p.preview).map(p => p.id)).size;
+    $('modelNote').textContent = prisms.length
+      ? `الجدران: ${count('wall')} · البلاطات: ${count('slab')} · المساحات: ${count('room')} · كل الطوابق` + (previewWalls ? ` · جدران بلا سماكة أو ارتفاع تظهر بقيم افتراضية (0٫2 × 3 م): ${previewWalls}` : '')
+      : 'ارسم جداراً أو مساحة أو بلاطة ليظهر المجسّم.';
+    return;
+  }
   const walls = S.shapes.filter(shape => shape.type === 'wall' && validHeight(shape.z));
   const slabs = S.shapes.filter(isIfcSlab);
   const shaped = walls.length || slabs.length ? [...walls, ...slabs] : S.shapes.filter(shape => shape.type === 'room' && validHeight(shape.z));
@@ -2555,3 +2571,10 @@ document.addEventListener('click', event => {
   const hints = { line: 'خط: اضغط نقطة البداية ثم النهاية، أو اكتب الطول ثم Enter.', polyline: 'متعدد الخطوط: اضغط النقاط، ونقرتين أو Enter للإنهاء.', circle: 'دائرة: اضغط المركز ثم نقطة على المحيط.', arc: 'قوس: اضغط البداية ثم نقطة على القوس ثم النهاية.', text: 'نص: اضغط مكان النص.', door: 'باب: اضغط على جدار له سماكة.', window: 'نافذة: اضغط على جدار له سماكة.' };
   if (hints[t.dataset.tool]) $('mode').textContent = hints[t.dataset.tool];
 });
+
+document.addEventListener('click', event => {
+  const v = event.target.closest('[data-view3d]');
+  if (v && viewer3d) viewer3d.view(v.dataset.view3d);
+});
+$('gl3dFull').onclick = () => { document.body.classList.toggle('view3d-full'); $('gl3dFull').classList.toggle('active'); requestAnimationFrame(() => viewer3d?.fit()); };
+$('gl3dShot').onclick = () => { if (!viewer3d) return; const a = document.createElement('a'); a.href = viewer3d.snapshot(); a.download = 'hayyanarsum-3d.png'; a.click(); document.dispatchEvent(new CustomEvent('hayyanarsum:download', { detail: { name: 'hayyanarsum-3d.png' } })); };

@@ -194,3 +194,12 @@ body.tools-hidden #toggleTools,body.layers-hidden #toggleLayers{background:var(-
 .cad-text{font-family:inherit;cursor:pointer}.cad-text.selected{fill:#c39a4a}
 #shapes .hit{pointer-events:stroke}
 #objectSnapBtn.active,#orthoBtn.active{background:var(--sand);border-color:var(--gold)}
+.gl3d-wrap{position:relative}
+#gl3d{width:100%;height:340px;display:block;border-radius:10px;background:#f7f7f2;touch-action:none;cursor:grab}
+.gl3d-tools{position:absolute;top:8px;inset-inline-start:8px;display:flex;flex-wrap:wrap;gap:4px}
+.gl3d-tools button{padding:4px 9px;font-size:.78rem;background:#fffd}
+.gl3d-help{font-size:.72rem;color:#667;margin:4px 0 0}
+body.app-shell .drawing{position:relative}
+body.view3d-full .preview3d{position:absolute;inset:48px 0 0 0;max-height:none;z-index:6;background:#fff;padding:8px}
+body.view3d-full #gl3d{height:calc(100% - 50px)}
+body.view3d-full .gl3d-wrap{height:100%}
