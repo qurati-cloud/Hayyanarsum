@@ -6,6 +6,7 @@ import { exportBriefIfc, exportIfc, isIfcSlab, isIfcSpace, isIfcWall } from './i
 import { cleanAssembly, cleanThermalAssemblies, compareAssembly, elementThermalKind, evaluateAssembly,
   evaluateEnvelopeElement, evaluateEnvelopeOpening, cleanTransmissionScenario, evaluateTransmission, thermalKinds } from './thermal.js';
 import { slabVolumeSummary, wallVolumeSummary } from './wall-volume.js';
+import { boqQuantities, costBill, cleanRates, cleanCostSettings, boqWorkbook, VAT_SOURCE } from './boq.js';
 import { RULES, SOURCES, STATUS_LABELS, BUILDING_LABELS, LOCAL_CODES, CHECKED_ON } from './saudi-rules.js';
 import { cleanSaudiInputs, residentialRoomMetadata, residentialSpaceRules, saudiModelReview, saudiEdgeKinds, saudiNumberFields, saudiProjectReview, saudiSources, saudiTextFields } from './engine.js';
 import{normalizeNumericInput,snap,nearestCadEndpoint,cleanMeasurements,measureSegment,measurementLimit,planView,area,isLinear,wallFromCadLine,isRoomEdge,wallsFromRoomEdges,slabNetArea,slabOpeningArea,slabVolume,length,totalArea,valid,validHeight,wallFootprint,wallSpans,wallQuantities,roomProjection,groundLevel,validateLevels,elementLevel,compliance,dxf,modelPrisms}from'./engine.js';import{createViewer}from'./viewer3d.js';import{makeCad,cleanCad,cadLength,arcPath,arcFrom3,nearestSnap,orthogonal,atDistance,moveShape,rotateShape,mirrorShape,offsetShape,shapeCenter,wallHit}from'./cad.js';import{aspectFit,zoomAt,panBy,screenToView}from'./viewport.js';const $=x=>document.getElementById(x),NS='http://www.w3.org/2000/svg',PX=40,C={'CAD-REF':'#47677b','A-WALL':'#0e5a40','S-COLS':'#a8792a','S-SLAB':'#91754a','E-POWR':'#d8831d','M-HVAC':'#3486a7','P-WATR':'#326ad1'};let S={schema:2,levels:[groundLevel],activeLevel:'ground',project:{},shapes:[],measurements:[],prices:{},selected:null,tool:'select'},past=[],next=[],start=null;
@@ -18,7 +19,7 @@ function render(){const visibleShapes = S.shapes.filter(shape => elementLevel(sh
 const levelShapes = () => S.shapes.filter(shape => elementLevel(shape, S.levels)?.id === S.activeLevel);
 const itemLabel = shape => S.levels.length === 1 ? shape.name : shape.name + ' · ' + elementLevel(shape, S.levels)?.name;
 const quantityFor = shape => shape.type === 'cad' ? cadLength(shape) : isLinear(shape) ? length(shape) : shape.type === 'slab' ? slabNetArea(shape) : area(shape);
-function boq(){const items=S.shapes.filter(shape=>shape.type!=='cadLine'&&shape.type!=='cad');$('boq').innerHTML=items.map(s=>{const q=quantityFor(s),r=Number(S.prices[s.id]||0);return`<tr><td>${esc(itemLabel(s))}</td><td>${s.layer}</td><td>${q.toFixed(2)}</td><td>${s.type==='wall'?'م ط':(s.type==='slab'?'م² · '+slabVolume(s).toFixed(3)+' م³':'م²')}</td><td><input class="rate" data-id="${s.id}" type="text" data-number inputmode="decimal" data-min="0" data-max="1000000000000" data-step="any" value="${r}"></td><td>${(q*r).toLocaleString('ar-SA')}</td></tr>`}).join('')||'<tr><td colspan="6">أضف عناصر ليظهر الحصر.</td></tr>';$('total').textContent=items.reduce((n,s)=>n+quantityFor(s)*Number(S.prices[s.id]||0),0).toLocaleString('ar-SA')+' ر.س'}
+function boq(){const items=S.shapes.filter(shape=>shape.type!=='cadLine'&&shape.type!=='cad');$('boq').innerHTML=items.map(s=>{const q=quantityFor(s),r=Number(S.prices[s.id]||0);return`<tr><td>${esc(itemLabel(s))}</td><td>${s.layer}</td><td>${q.toFixed(2)}</td><td>${s.type==='wall'?'م ط':(s.type==='slab'?'م² · '+slabVolume(s).toFixed(3)+' م³':'م²')}</td><td><input class="rate" data-id="${s.id}" type="text" data-number inputmode="decimal" data-min="0" data-max="1000000000000" data-step="any" value="${r}"></td><td>${(q*r).toLocaleString('ar-SA')}</td></tr>`}).join('')||'<tr><td colspan="6">أضف عناصر ليظهر الحصر.</td></tr>';$('total').textContent=items.reduce((n,s)=>n+quantityFor(s)*Number(S.prices[s.id]||0),0).toLocaleString('ar-SA')+' ر.س';renderBill()}
 function addRectangle(type, x, y, w = numberField('shapeW'), h = numberField('shapeH'), name = $('shapeName').value, manual = true) {
   const heightInput = $(type === 'slab' ? 'slabThickness' : 'roomZ').value;
   const z = heightInput === '' ? null : numberField(type === 'slab' ? 'slabThickness' : 'roomZ');
@@ -2137,6 +2138,7 @@ function readProject(data) {
     };
   }
   project.transmission = cleanTransmissionScenario(data.project?.transmission);
+  project.cost = { rates: cleanRates(data.project?.cost?.rates), settings: cleanCostSettings(data.project?.cost?.settings) };
   for (const key of ['name','city','revision','description']) {
     if (typeof data.project?.[key] === 'string') project[key] = data.project[key].slice(0, 4000);
   }
@@ -2610,3 +2612,136 @@ document.addEventListener('click', event => {
 });
 $('gl3dFull').onclick = () => { document.body.classList.toggle('view3d-full'); $('gl3dFull').classList.toggle('active'); requestAnimationFrame(() => viewer3d?.fit()); };
 $('gl3dShot').onclick = () => { if (!viewer3d) return; const a = document.createElement('a'); a.href = viewer3d.snapshot(); a.download = 'hayyanarsum-3d.png'; a.click(); document.dispatchEvent(new CustomEvent('hayyanarsum:download', { detail: { name: 'hayyanarsum-3d.png' } })); };
+
+
+// ---------- Bill of quantities by work item ----------
+function money(value) { return value.toLocaleString('ar-SA', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' ر.س'; }
+function costState() { return (S.project.cost ??= { rates: {}, settings: cleanCostSettings() }); }
+function currentBill() {
+  const { quantities, notes } = boqQuantities(S.shapes, S.levels);
+  const cost = costState();
+  return { bill: costBill(quantities, cost.rates, cost.settings), notes };
+}
+function renderBill() {
+  if (!$('boqBill')) return;
+  const { bill, notes } = currentBill();
+  const cost = costState();
+  const existing = [...$('boqBill').querySelectorAll('tr[data-code]')];
+  if (existing.length && existing.length === bill.lines.length && existing.every((tr, i) => tr.dataset.code === bill.lines[i].code)) {
+    bill.lines.forEach((line, i) => fillBillRow(existing[i], line));
+  } else {
+    $('boqBill').replaceChildren(...billRows(bill));
+  }
+  billTotals(bill, notes, cost);
+}
+function fillBillRow(tr, line) {
+  const set = (selector, value) => { const field = tr.querySelector(selector); if (document.activeElement !== field) field.value = value; };
+  set('.bill-rate', line.rate ?? ''); set('.bill-source', line.source); set('.bill-date', line.date);
+  const label = tr.cells[0].firstChild;
+  label.replaceChildren(line.label);
+  if (line.flag) label.append(' ', Object.assign(document.createElement('small'), { className: 'bill-flag', textContent: line.flag }));
+  tr.cells[2].textContent = line.quantity.toLocaleString('ar-SA', { maximumFractionDigits: 3 });
+  tr.cells[6].textContent = line.amount == null ? '—' : money(line.amount);
+}
+function billRows(bill) {
+  const rows = bill.lines.map(line => {
+    const tr = document.createElement('tr');
+    tr.dataset.code = line.code;
+    const td = (...children) => { const c = document.createElement('td'); c.append(...children); return c; };
+    const input = (key, attrs) => Object.assign(document.createElement('input'), { className: 'bill-' + key, ...attrs });
+    const rate = input('rate', { type: 'text', inputMode: 'decimal', value: line.rate ?? '' });
+    Object.assign(rate.dataset, { number: '', min: '0', max: '1000000000', step: 'any' });
+    rate.setAttribute('aria-label', 'سعر الوحدة');
+    const source = input('source', { type: 'text', maxLength: 200, value: line.source, placeholder: 'مثال: عرض مورد' });
+    const date = input('date', { type: 'date', value: line.date });
+    tr.append(td(document.createElement('span')), td(line.unit), td(''), td(rate), td(source), td(date), td(''));
+    fillBillRow(tr, line);
+    return tr;
+  });
+  if (!rows.length) {
+    const tr = document.createElement('tr');
+    tr.append(Object.assign(document.createElement('td'), { colSpan: 7, textContent: 'ارسم جدراناً أو فراغات أو بلاطات ليظهر الحصر حسب البنود.' }));
+    rows.push(tr);
+  }
+  return rows;
+}
+function billTotals(bill, notes, cost) {
+  $('billSubtotal').textContent = money(bill.subtotal);
+  $('billContingencyAmount').textContent = money(bill.contingencyAmount);
+  $('billVatAmount').textContent = money(bill.vatAmount);
+  $('billTotal').textContent = money(bill.total);
+  if (document.activeElement !== $('billContingency')) $('billContingency').value = cost.settings.contingency;
+  if (document.activeElement !== $('billVat')) $('billVat').value = cost.settings.vat;
+  $('billVatSource').href = VAT_SOURCE.url;
+  $('billVatSource').textContent = 'المصدر';
+  $('billStatus').textContent = !bill.lines.length ? '' : bill.unpriced
+    ? `بنود بلا سعر: ${bill.unpriced}. الإجمالي يشمل البنود المسعّرة فقط.`
+    : bill.unsourced ? `بنود سعرها بلا مصدر أو تاريخ: ${bill.unsourced}.` : 'كل البنود مسعّرة ولها مصدر وتاريخ.';
+  $('billNotes').replaceChildren(...notes.map(note => Object.assign(document.createElement('li'), { textContent: note })));
+  $('boqXlsx').disabled = $('boqPdf').disabled = !bill.lines.length;
+}
+$('boqBill').addEventListener('change', event => {
+  const row = event.target.closest('tr[data-code]');
+  if (!row) return;
+  const rates = costState().rates;
+  const code = row.dataset.code;
+  const rateField = row.querySelector('.bill-rate');
+  const rate = rateField.value.trim() === '' ? null : numericValue(rateField);
+  commit();
+  if (rate == null) delete rates[code];
+  else if (Number.isFinite(rate) && rate >= 0 && rate <= 1e9) {
+    rates[code] = { rate, source: row.querySelector('.bill-source').value.trim().slice(0, 200), date: row.querySelector('.bill-date').value };
+  }
+  renderBill();
+  document.dispatchEvent(new Event('hayyanarsum:render'));
+});
+for (const [id, key] of [['billContingency', 'contingency'], ['billVat', 'vat']]) {
+  $(id).addEventListener('change', () => {
+    const value = numericValue($(id));
+    commit();
+    costState().settings = cleanCostSettings({ ...costState().settings, [key]: Number.isFinite(value) ? value : undefined });
+    renderBill();
+    document.dispatchEvent(new Event('hayyanarsum:render'));
+  });
+}
+const billFileName = ext => 'hayyanarsum-boq-' + new Date().toISOString().slice(0, 10) + '.' + ext;
+$('boqXlsx').onclick = () => {
+  const { bill, notes } = currentBill();
+  dl(billFileName('xlsx'), boqWorkbook(bill, { project: S.project.name || 'مشروع', date: new Date().toISOString().slice(0, 10), notes }));
+};
+$('boqPdf').onclick = () => {
+  const { bill, notes } = currentBill();
+  const table = document.createElement('table');
+  table.className = 'print-bill';
+  const row = (cells, tag = 'td') => { const tr = document.createElement('tr'); for (const c of cells) tr.append(Object.assign(document.createElement(tag), { textContent: c })); return tr; };
+  table.append(row(['رقم', 'البند', 'الوحدة', 'الكمية', 'سعر الوحدة', 'الإجمالي', 'مصدر السعر وتاريخه'], 'th'));
+  for (const line of bill.lines) table.append(row([line.no, line.label, line.unit, line.quantity.toLocaleString('ar-SA', { maximumFractionDigits: 3 }),
+    line.rate == null ? '—' : money(line.rate), line.amount == null ? 'بلا سعر' : money(line.amount), [line.source, line.date].filter(Boolean).join(' · ') || line.flag]));
+  for (const [label, value] of [['المجموع قبل الاحتياطي والضريبة', bill.subtotal], [`احتياطي ${bill.contingency}%`, bill.contingencyAmount],
+    [`ضريبة القيمة المضافة ${bill.vat}%`, bill.vatAmount], ['الإجمالي التقديري', bill.total]]) table.append(row(['', label, '', '', '', money(value), ''], 'th'));
+  const extra = [...notes, VAT_SOURCE.title].map(note => Object.assign(document.createElement('p'), { textContent: note }));
+  printDrawing('حصر الكميات والتكلفة التقديرية · ' + (S.project.name || 'مشروع'),
+    'تقدير أولي من المخطط بتاريخ ' + new Date().toISOString().slice(0, 10) + '. الأسعار يُدخلها المستخدم أو المكتب مع مصدرها، وليست عرض سعر.', table, ...extra);
+};
+const RATE_BOOK = 'hayyanarsum-rate-book';
+$('rateSave').onclick = () => {
+  const rates = costState().rates;
+  const count = Object.keys(rates).length;
+  if (!count) { $('rateStatus').textContent = 'لا توجد أسعار لحفظها بعد.'; return; }
+  try {
+    localStorage.setItem(RATE_BOOK, JSON.stringify({ saved: new Date().toISOString().slice(0, 10), rates }));
+    $('rateStatus').textContent = 'حُفظت الأسعار في مكتبة المكتب على هذا الجهاز. عدد الأسعار: ' + count + '.';
+  } catch { $('rateStatus').textContent = 'تعذّر الحفظ على هذا الجهاز.'; }
+};
+$('rateApply').onclick = () => {
+  let book = null;
+  try { book = JSON.parse(localStorage.getItem(RATE_BOOK)); } catch {}
+  const rates = cleanRates(book?.rates);
+  const count = Object.keys(rates).length;
+  if (!count) { $('rateStatus').textContent = 'مكتبة المكتب فارغة على هذا الجهاز.'; return; }
+  commit();
+  Object.assign(costState().rates, rates);
+  renderBill();
+  document.dispatchEvent(new Event('hayyanarsum:render'));
+  $('rateStatus').textContent = 'طُبّقت أسعار المكتبة (حُفظت في ' + book.saved + '). عدد الأسعار: ' + count + '.';
+};

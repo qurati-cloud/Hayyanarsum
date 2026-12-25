@@ -212,3 +212,12 @@ body.ltr .project-actions{justify-content:flex-end}
 .rule-status{display:inline-block;padding:2px 8px;border-radius:999px;font-size:.8em;background:#fff4d6;color:#7a5200}
 .rule-status.verified{background:#dff3e8;color:#0e5a40}
 #rulesBody td{vertical-align:top}
+#boqBill input{width:100%;min-width:90px}
+#boqBill .bill-date{min-width:130px}
+.bill-flag{display:inline-block;padding:1px 6px;border-radius:999px;background:#fff4d6;color:#7a5200;font-size:.75em}
+label.inline{display:inline-flex;gap:6px;align-items:center;justify-content:flex-end}
+label.inline input{width:80px}
+.stack.row{display:flex;flex-wrap:wrap;gap:8px}
+#printSheet .print-bill{width:100%;border-collapse:collapse;font-size:9pt}
+#printSheet .print-bill td,#printSheet .print-bill th{border:1px solid #9bb;padding:3px 5px;text-align:start}
+#boqBill td:last-child,#billReport tfoot th:last-child{white-space:nowrap}

@@ -61,12 +61,25 @@ let busy = false;
 const skip = el => el && (el.closest?.('script,style,[data-no-i18n],.cad-text,#recoveryCode') || el.isContentEditable);
 const skipText = el => skip(el) || Boolean(el?.closest?.('textarea'));
 
+const INDIC = /[\u0660-\u0669\u06F0-\u06F9]/;
+const westernDigits = text => text.replace(/[\u0660-\u0669]/g, d => d.charCodeAt(0) - 0x660).replace(/[\u06F0-\u06F9]/g, d => d.charCodeAt(0) - 0x6F0)
+  .replace(/(\d)\u066B(\d)/g, '$1.$2').replace(/(\d)\u066C(\d)/g, '$1,$2');
 function setText(node) {
   const rec = original.get(node);
   const current = node.nodeValue;
   const source = rec && current === rec.shown ? rec.text : current;
-  if (!AR.test(source)) { if (rec && current === rec.shown) node.nodeValue = rec.text; original.delete(node); return; }
-  const shown = lang === 'ar' ? source : translate(source) ?? source;
+  if (!AR.test(source)) {
+    if (lang !== 'ar' && INDIC.test(source)) {
+      const shown = westernDigits(source);
+      original.set(node, { text: source, shown });
+      if (current !== shown) node.nodeValue = shown;
+      return;
+    }
+    if (rec && current === rec.shown) node.nodeValue = rec.text;
+    original.delete(node);
+    return;
+  }
+  const shown = lang === 'ar' || !translate ? source : translate(source) ?? source;
   original.set(node, { text: source, shown });
   if (current !== shown) node.nodeValue = shown;
 }
@@ -79,7 +92,7 @@ function setAttrs(el) {
     const rec = recs?.[a];
     const source = rec && current === rec.shown ? rec.text : current;
     if (!AR.test(source)) continue;
-    const shown = lang === 'ar' ? source : translate(source) ?? source;
+    const shown = lang === 'ar' || !translate ? source : translate(source) ?? source;
     if (!recs) { recs = {}; originalAttr.set(el, recs); }
     recs[a] = { text: source, shown };
     if (current !== shown) el.setAttribute(a, shown);
@@ -121,11 +134,11 @@ function observe() {
 
 export async function setLanguage(next) {
   if (!LANGS[next]) next = 'ar';
-  lang = next;
   try { localStorage.setItem(STORE, next); } catch { /* blocked */ }
   if (next !== 'ar' && !dict) {
     try { dict = await (await fetch(new URL('i18n/dict.json', import.meta.url))).json(); } catch { dict = {}; }
   }
+  lang = next;
   translate = makeTranslator(dict || {}, next === 'fr' ? 1 : 0);
   applyAll();
   document.querySelectorAll('[data-lang-select]').forEach(s => { s.value = next; });

@@ -1,0 +1,56 @@
+الحصر حسب البنود والتكلفة التقديرية	Bill of quantities by item and cost estimate	Métré par poste et estimation des coûts
+الكميات تُحسب من المخطط. أدخل سعر كل بند مع مصدره (عرض مورد، قائمة المكتب...) وتاريخه. لا نضع أسعاراً من عندنا.	Quantities come from the drawing. Enter each item's rate with its source (supplier quote, office list...) and date. We never add prices of our own.	Les quantités viennent du dessin. Saisissez le prix de chaque poste avec sa source (devis fournisseur, liste du bureau...) et sa date. Nous n'ajoutons jamais de prix.
+البند	Item	Poste
+الوحدة	Unit	Unité
+الكمية	Quantity	Quantité
+سعر الوحدة (ر.س)	Unit rate (SAR)	Prix unitaire (SAR)
+مصدر السعر	Rate source	Source du prix
+تاريخ السعر	Rate date	Date du prix
+الإجمالي	Total	Total
+المجموع قبل الاحتياطي والضريبة	Subtotal before contingency and VAT	Sous-total avant imprévus et TVA
+احتياطي (%)	Contingency (%)	Imprévus (%)
+ضريبة القيمة المضافة (%)	VAT (%)	TVA (%)
+الإجمالي التقديري	Estimated total	Total estimé
+المصدر	Source	Source
+تنزيل Excel	Download Excel	Télécharger Excel
+طباعة أو حفظ PDF	Print or save PDF	Imprimer ou enregistrer en PDF
+حفظ الأسعار في مكتبة المكتب	Save rates to the office library	Enregistrer les prix dans la bibliothèque du bureau
+تطبيق أسعار المكتبة	Apply library rates	Appliquer les prix de la bibliothèque
+أطوال الجدران	Wall lengths	Longueurs des murs
+مساحة الجدران الصافية بعد خصم الفتحات	Net wall area after openings	Surface nette des murs, ouvertures déduites
+لياسة ودهان الجدران (وجهان)	Wall plaster and paint (two faces)	Enduit et peinture des murs (deux faces)
+حجم الجدران الصافي	Net wall volume	Volume net des murs
+مساحة البلاطات الصافية	Net slab area	Surface nette des dalles
+حجم خرسانة البلاطات الصافي	Net slab concrete volume	Volume net de béton des dalles
+أرضيات الفراغات (بلاط أو تشطيب)	Room floors (tiles or finish)	Sols des pièces (carrelage ou finition)
+أسقف الفراغات (لياسة أو جبس)	Room ceilings (plaster or gypsum)	Plafonds des pièces (enduit ou plâtre)
+الأبواب	Doors	Portes
+النوافذ	Windows	Fenêtres
+مساحة زجاج النوافذ	Window glazing area	Surface vitrée des fenêtres
+م.ط	lm	ml
+عدد	No.	u
+بلا سعر	No rate	Sans prix
+السعر بلا مصدر أو تاريخ	Rate without source or date	Prix sans source ni date
+مثال: عرض مورد	e.g. supplier quote	ex. devis fournisseur
+سعر الوحدة	Unit rate	Prix unitaire
+بنود بلا سعر	Items without a rate	Postes sans prix
+الإجمالي يشمل البنود المسعّرة فقط.	The total covers priced items only.	Le total ne couvre que les postes chiffrés.
+بنود سعرها بلا مصدر أو تاريخ	Items whose rate has no source or date	Postes dont le prix n'a ni source ni date
+كل البنود مسعّرة ولها مصدر وتاريخ.	All items are priced with a source and date.	Tous les postes sont chiffrés avec source et date.
+ارسم جدراناً أو فراغات أو بلاطات ليظهر الحصر حسب البنود.	Draw walls, rooms or slabs to see the bill by item.	Dessinez des murs, pièces ou dalles pour voir le métré par poste.
+تعذّر خصم تقاطعات الجدران، فالحجم هو مجموع الأحجام الفردية.	Wall intersections could not be deducted, so the volume is the sum of individual volumes.	Les intersections des murs n'ont pu être déduites : le volume est la somme des volumes individuels.
+تعذّر خصم تداخل البلاطات، فالحجم هو مجموع الأحجام الفردية.	Slab overlaps could not be deducted, so the volume is the sum of individual volumes.	Les chevauchements de dalles n'ont pu être déduits : le volume est la somme des volumes individuels.
+جدران بلا ارتفاع أو سماكة لم تدخل في المساحات والأحجام والفتحات	Walls without height or thickness left out of areas, volumes and openings	Murs sans hauteur ni épaisseur exclus des surfaces, volumes et ouvertures
+لا توجد أسعار لحفظها بعد.	No rates to save yet.	Aucun prix à enregistrer pour l'instant.
+حُفظت الأسعار في مكتبة المكتب على هذا الجهاز. عدد الأسعار	Rates saved to the office library on this device. Number of rates	Prix enregistrés dans la bibliothèque du bureau sur cet appareil. Nombre de prix
+تعذّر الحفظ على هذا الجهاز.	Could not save on this device.	Enregistrement impossible sur cet appareil.
+مكتبة المكتب فارغة على هذا الجهاز.	The office library is empty on this device.	La bibliothèque du bureau est vide sur cet appareil.
+طُبّقت أسعار المكتبة (حُفظت في	Library rates applied (saved on	Prix de la bibliothèque appliqués (enregistrés le
+عدد الأسعار	Number of rates	Nombre de prix
+حصر الكميات والتكلفة التقديرية	Bill of quantities and cost estimate	Métré et estimation des coûts
+تقدير أولي من المخطط بتاريخ	Preliminary estimate from the drawing dated	Estimation préliminaire d'après le dessin du
+الأسعار يُدخلها المستخدم أو المكتب مع مصدرها، وليست عرض سعر.	Rates are entered by the user or office with their source; this is not a quotation.	Les prix sont saisis par l'utilisateur ou le bureau avec leur source ; ce n'est pas un devis.
+هيئة الزكاة والضريبة والجمارك: نسبة ضريبة القيمة المضافة #% منذ # يوليو #	ZATCA: VAT rate #% since # July #	ZATCA : taux de TVA de # % depuis le #er juillet #
+احتياطي	Contingency	Imprévus
+ضريبة القيمة المضافة	VAT	TVA
+مشروع	Project	Projet
