@@ -30,7 +30,8 @@ test('missing site and unrelated categories never run apartment comparisons', ()
   assert.equal(saudiProjectReview(input, '').length, 2);
   assert.equal(saudiProjectReview({ ...input, workType: 'change-use' }, 'الرياض')[0].status, 'review');
   assert.equal(saudiProjectReview({ ...input, workType: 'change-use' }, 'الرياض').length, 2);
-  assert.equal(saudiProjectReview({ ...input, buildingType: 'villa' }, 'الرياض').length, 2);
+  assert.ok(saudiProjectReview({ ...input, buildingType: 'villa' }, 'الرياض').some(r => r.rule === 'villa.coverage.ground'));
+  assert.equal(saudiProjectReview({ ...input, buildingType: 'other' }, 'الرياض').length, 2);
   assert.ok(saudiSources.some(source => source.category === 'أهداف استراتيجية'));
 });
 

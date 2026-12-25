@@ -6,6 +6,7 @@ import { exportBriefIfc, exportIfc, isIfcSlab, isIfcSpace, isIfcWall } from './i
 import { cleanAssembly, cleanThermalAssemblies, compareAssembly, elementThermalKind, evaluateAssembly,
   evaluateEnvelopeElement, evaluateEnvelopeOpening, cleanTransmissionScenario, evaluateTransmission, thermalKinds } from './thermal.js';
 import { slabVolumeSummary, wallVolumeSummary } from './wall-volume.js';
+import { RULES, SOURCES, STATUS_LABELS, BUILDING_LABELS, LOCAL_CODES, CHECKED_ON } from './saudi-rules.js';
 import { cleanSaudiInputs, residentialRoomMetadata, residentialSpaceRules, saudiModelReview, saudiEdgeKinds, saudiNumberFields, saudiProjectReview, saudiSources, saudiTextFields } from './engine.js';
 import{normalizeNumericInput,snap,nearestCadEndpoint,cleanMeasurements,measureSegment,measurementLimit,planView,area,isLinear,wallFromCadLine,isRoomEdge,wallsFromRoomEdges,slabNetArea,slabOpeningArea,slabVolume,length,totalArea,valid,validHeight,wallFootprint,wallSpans,wallQuantities,roomProjection,groundLevel,validateLevels,elementLevel,compliance,dxf,modelPrisms}from'./engine.js';import{createViewer}from'./viewer3d.js';import{makeCad,cleanCad,cadLength,arcPath,arcFrom3,nearestSnap,orthogonal,atDistance,moveShape,rotateShape,mirrorShape,offsetShape,shapeCenter,wallHit}from'./cad.js';import{aspectFit,zoomAt,panBy,screenToView}from'./viewport.js';const $=x=>document.getElementById(x),NS='http://www.w3.org/2000/svg',PX=40,C={'CAD-REF':'#47677b','A-WALL':'#0e5a40','S-COLS':'#a8792a','S-SLAB':'#91754a','E-POWR':'#d8831d','M-HVAC':'#3486a7','P-WATR':'#326ad1'};let S={schema:2,levels:[groundLevel],activeLevel:'ground',project:{},shapes:[],measurements:[],prices:{},selected:null,tool:'select'},past=[],next=[],start=null;
 let fitDrawing = false;
@@ -1178,7 +1179,8 @@ $('thermalForm').onsubmit = event => {
 };
 function updateReviewInputs() {
   $('apartmentMeasurements').hidden = $('workType').value !== 'new' ||
-    !['apartment','mixed-apartment'].includes($('buildingType').value);
+    !['apartment','mixed-apartment','villa'].includes($('buildingType').value);
+  $('floorCount').parentElement.hidden = $('buildingType').value === 'villa';
   for (const field of $('apartmentMeasurements').querySelectorAll('input')) {
     field.disabled = $('apartmentMeasurements').hidden;
   }
@@ -1278,7 +1280,37 @@ for (const source of saudiSources) {
   row.append(category, body);
   $('sources').append(row);
 }
-const styles=['النجدية','النجدية الشمالية','ساحل تبوك','المدينة المنورة','ريف المدينة المنورة','الحجازية الساحلية','الطائف','جبال السروات','أصدار عسير','سفوح تهامة','ساحل تهامة','مرتفعات أبها','جزر فرسان','بيشة الصحراوية','نجران','واحات الأحساء','القطيف','الساحل الشرقي','النجدية الشرقية'];$('styles').innerHTML=styles.map(x=>'<span>عمارة '+x+'</span>').join('');const mods=[['الرسم ثنائي الأبعاد','نواة عملية'],['DXF / SVG / JSON','تصدير فعلي'],['الكميات والتكلفة','نواة عملية'],['التحقق السعودي','مقارنات استرشادية'],['IFC4','تصدير الجدران والبلاطات والفراغات'],['التحليل الإنشائي','غير منفذ'],['MEP والمحاكاة','غير منفذ'],['التعاون والحسابات','غير منفذ']];$('modules').innerHTML=mods.map(x=>`<div class="module"><b>${x[0]}</b><span>${x[1]}</span></div>`).join('');$('projectForm').onsubmit=e=>{e.preventDefault();S.project={...S.project,name:$('projectName').value,city:$('projectCity').value,revision:$('revision').value,description:$('description').value};localStorage.setItem('hayyanarsum-v2',JSON.stringify(S));$('saved').textContent='تم الحفظ';loadSaudiFields()};
+{
+  const res = SOURCES.res2024;
+  $('rulesMeta').textContent = res.title + ' · ' + res.authority + ' · ' + res.instrument + ' · يُعمل به من ' + res.effective + ' · آخر مراجعة ' + CHECKED_ON;
+  for (const topic of [...new Set(RULES.map(rule => rule.topic))]) $('rulesTopic').add(new Option(topic, topic));
+  const link = (key, text) => { const a = document.createElement('a'); a.href = SOURCES[key].url; a.target = '_blank'; a.rel = 'noopener'; a.textContent = text; return a; };
+  const renderRules = () => {
+    const building = $('rulesBuilding').value, topic = $('rulesTopic').value, q = $('rulesSearch').value.trim();
+    const city = $('rulesCity').value.trim();
+    const local = Object.entries(LOCAL_CODES).find(([name]) => city && (name.includes(city) || city.includes(name)));
+    $('rulesCityNote').replaceChildren();
+    if (local) $('rulesCityNote').append(local[1].note + ' ', link(local[1].source, SOURCES[local[1].source].title));
+    else if (city) $('rulesCityNote').textContent = 'لم نجد بعد كوداً محلياً رسمياً لهذه المدينة في السجل. تنطبق القيم الوطنية أدناه، ويُراجع موجّه الأمانة للقطعة.';
+    const rows = RULES.filter(rule => (!building || rule.building === building || rule.building === 'all') && (!topic || rule.topic === topic) &&
+      (!q || (rule.title + rule.rule).includes(q)));
+    $('rulesBody').replaceChildren(...rows.map(rule => {
+      const tr = document.createElement('tr');
+      const title = document.createElement('td');
+      title.append(BUILDING_LABELS[rule.building] + ' · ', Object.assign(document.createElement('b'), { textContent: rule.title }));
+      const value = document.createElement('td'); value.textContent = rule.rule;
+      const clause = document.createElement('td'); clause.append(link(rule.source, rule.clause));
+      const status = document.createElement('td');
+      status.append(Object.assign(document.createElement('span'), { className: 'rule-status ' + rule.status, textContent: STATUS_LABELS[rule.status] }));
+      for (const key of rule.confirm) status.append(document.createElement('br'), link(key, SOURCES[key].title));
+      tr.append(title, value, clause, status);
+      return tr;
+    }));
+  };
+  for (const id of ['rulesBuilding', 'rulesTopic', 'rulesCity', 'rulesSearch']) $(id).oninput = renderRules;
+  renderRules();
+}
+const styles=['النجدية','النجدية الشمالية','ساحل تبوك','المدينة المنورة','ريف المدينة المنورة','الحجازية الساحلية','الطائف','جبال السروات','أصدار عسير','سفوح تهامة','ساحل تهامة','مرتفعات أبها','جزر فرسان','بيشة الصحراوية','نجران','واحات الأحساء','القطيف','الساحل الشرقي','النجدية الشرقية'];$('styles').innerHTML=styles.map(x=>'<span>عمارة '+x+'</span>').join('');const mods=[['الرسم ثنائي الأبعاد','نواة عملية'],['DXF / SVG / JSON','تصدير فعلي'],['الكميات والتكلفة','نواة عملية'],['التحقق السعودي','مقارنات استرشادية'],['IFC4','تصدير الجدران والبلاطات والفراغات'],['سجل الاشتراطات','مصادر رسمية مع البند والتاريخ'],['التحليل الإنشائي','قيد الإنجاز'],['MEP والمحاكاة','قيد الإنجاز'],['التعاون والحسابات','غير منفذ']];$('modules').innerHTML=mods.map(x=>`<div class="module"><b>${x[0]}</b><span>${x[1]}</span></div>`).join('');$('projectForm').onsubmit=e=>{e.preventDefault();S.project={...S.project,name:$('projectName').value,city:$('projectCity').value,revision:$('revision').value,description:$('description').value};localStorage.setItem('hayyanarsum-v2',JSON.stringify(S));$('saved').textContent='تم الحفظ';loadSaudiFields()};
 const briefReview = $('briefReviewForm');
 const briefField = key => briefReview.elements.namedItem(key);
 let briefConflicts = [];

@@ -12,7 +12,7 @@ const model = process.env.HAYYANARSUM_OLLAMA_MODEL?.trim();
 const aiEnabled = host === '127.0.0.1' && /^[a-z0-9][a-z0-9._:/-]{0,127}$/i.test(model ?? '') &&
   !/cloud/i.test(model);
 const assets = new Set([
-  'index.html', 'app.js', 'styles.css', 'hayyanarsum-logo.png', 'engine.js', 'bcf.js', 'coordination.js',
+  'index.html', 'app.js', 'styles.css', 'hayyanarsum-logo.png', 'engine.js', 'saudi-rules.js', 'bcf.js', 'coordination.js',
   'dxf-import.js', 'ifc.js', 'project-brief.js', 'thermal.js', 'wall-volume.js', 'zip.js',
   'viewport.js', 'cad.js', 'viewer3d.js', 'install.js', 'account.js', 'arabic.js', 'i18n.js', 'i18n/dict.json', 'admin.html', 'admin.js', 'privacy.html', 'terms.html', 'sw.js', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png',
   'icons/maskable-512.png', 'icons/apple-touch-icon.png',

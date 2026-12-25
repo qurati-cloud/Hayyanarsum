@@ -1,4 +1,5 @@
 import { validCad, cadDxf } from './cad.js';
+import { SOURCES, ruleById, villaFrontSetback, villaParking, edgeSetback } from './saudi-rules.js';
 export function normalizeNumericInput(value) {
   return value.trim()
     .replace(/[٠-٩۰-۹]/gu, digit => String('٠١٢٣٤٥٦٧٨٩۰۱۲۳۴۵۶۷۸۹'.indexOf(digit) % 10))
@@ -374,7 +375,8 @@ export const saudiNumberFields = ['landArea', 'groundArea', 'upperArea', 'roofAr
 export const saudiEdgeKinds = Object.freeze({
   street: 'شارع جانبي أو خلفي',
   neighbor: 'حد مجاور',
-  other: 'ممر أو ساحة أو حد آخر',
+  square: 'ساحة أو ميدان',
+  other: 'ممر أو حد آخر',
 });
 
 export function cleanSaudiInputs(value = {}) {
@@ -417,6 +419,7 @@ export function saudiProjectReview(input, city) {
     source: 'الموجهات التصميمية للعمارة السعودية',
     url: saudiSources[3].url,
   }];
+  if (knownSite && input.workType === 'new' && input.buildingType === 'villa') return [...results, ...villaReview(input)];
   if (!knownSite || input.workType !== 'new' || !['apartment', 'mixed-apartment'].includes(input.buildingType)) return results;
 
   // Empty persisted values are missing inputs, not measurements of zero.
@@ -615,4 +618,50 @@ export function dxf(shapes) {
     }
   }
   return [...records, '0', 'ENDSEC', '0', 'EOF', ''].join('\r\n');
+}
+
+
+// Villa checks (new builds) against the rules register in saudi-rules.js.
+function ruleResult(id, status, message) {
+  const rule = ruleById(id);
+  const source = SOURCES[rule.source];
+  if (rule.status === 'extracted') message += ' · القيمة مأخوذة من النص الرسمي وتُراجع مع الملف';
+  return { status, title: rule.title, message, source: `${source.title}، ${rule.clause}`, url: source.url, rule: rule.id, ruleStatus: rule.status };
+}
+function compare(value, limit, unit, over) {
+  const shown = unit === '%' ? value.toFixed(2) + '%' : value.toFixed(2) + ' م';
+  const ref = unit === '%' ? limit + '%' : limit.toFixed(2) + ' م';
+  const fails = over ? value > limit : value < limit;
+  return `القيمة المحسوبة: ${shown} · الحد في المرجع: ${ref} · ${fails ? (over ? 'تتجاوز الحد' : 'أقل من الحد') : 'ضمن الحد'}`;
+}
+export function villaReview(input) {
+  const n = key => (Number.isFinite(input[key]) ? input[key] : NaN);
+  const results = [];
+  for (const [id, num, den] of [['villa.coverage.ground', 'groundArea', 'landArea'], ['villa.coverage.first', 'upperArea', 'landArea'], ['villa.coverage.annex', 'roofArea', 'roofBaseArea']]) {
+    const ratio = n(num) / n(den) * 100;
+    const ok = n(num) >= 0 && n(den) > 0 && Number.isFinite(ratio);
+    const limit = id.endsWith('annex') ? 70 : 75;
+    results.push(ruleResult(id, ok ? 'draft' : 'pending', ok ? compare(ratio, limit, '%', true) : 'أدخل المساحتين للمقارنة.'));
+  }
+  const front = villaFrontSetback(n('streetWidth'));
+  const measured = n('frontSetback');
+  results.push(front && measured >= 0
+    ? ruleResult(front.rule, 'draft', compare(measured, front.minimum, 'm', false))
+    : ruleResult('villa.setback.front', 'pending', 'أدخل عرض الشارع الأمامي والارتداد من حدود الملكية إلى حد البناء الأرضي.'));
+  const units = Number.isSafeInteger(input.units) ? input.units : 0;
+  const required = villaParking(n('landArea'), units > 1 ? units : 0);
+  const parking = input.parking;
+  results.push(required != null && Number.isSafeInteger(parking) && parking >= 0
+    ? ruleResult(units > 1 ? 'villa.parking.unit' : 'villa.parking', 'draft', `المطلوب: ${required} · المدخل: ${parking} · ${parking < required ? 'أقل من المطلوب' : 'يفي بالمطلوب'}`)
+    : ruleResult('villa.parking', 'pending', 'أدخل مساحة الأرض وعدد المواقف داخل الملكية.'));
+  for (const [index, edge] of (input.edges ?? []).entries()) {
+    const label = edge.name || 'الحد ' + (index + 1);
+    const need = edgeSetback('villa', edge.kind, { streetWidth: edge.streetWidth });
+    const ok = need && Number.isFinite(edge.setback) && edge.setback >= 0;
+    const r = need ? ruleResult(need.rule, ok ? 'draft' : 'pending', ok ? compare(edge.setback, need.minimum, 'm', false) : 'أدخل عرض الشارع والارتداد الأرضي لهذا الحد.')
+      : { status: 'review', title: '', message: 'يلزم الرجوع إلى الجهة المختصة لتحديد شرط هذا النوع من الحدود.', source: SOURCES.res2024.title, url: SOURCES.res2024.url };
+    r.title = 'ارتداد ' + label + ' · ' + saudiEdgeKinds[edge.kind];
+    results.push(r);
+  }
+  return results;
 }
