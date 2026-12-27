@@ -40,7 +40,6 @@ export function setupInstall(win = window) {
 
   const emit = type => doc.dispatchEvent(new CustomEvent('hayyanarsum:install', { detail: type }));
   const capture = event => {
-    event.preventDefault();
     if (deferred === event) return;
     deferred = event;
     emit('install_prompt');
